@@ -5,17 +5,18 @@ import Link from "next/link";
 import { FiShoppingBag } from "react-icons/fi";
 import { FaWhatsapp } from "react-icons/fa";
 import { Product } from "@/types/ProductType";
-import { SITE_CONFIG } from "@/config/general.config";
 import { getProductPrices } from "@/utils/productUtils";
+import { useStorefrontSettings } from "@/components/StorefrontSettingsProvider";
 
 interface StickyMobileBarProps {
   products?: Product[];
 }
 
 export default function StickyMobileBar({ products }: StickyMobileBarProps) {
+  const settings = useStorefrontSettings();
   const [visible, setVisible] = useState(false);
 
-  const whatsappLink = SITE_CONFIG.whatsappLink;
+  const whatsappLink = settings.whatsappLink;
 
   const pricing =
     products && products.length > 0

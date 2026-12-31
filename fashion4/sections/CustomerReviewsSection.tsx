@@ -17,7 +17,7 @@ import {
   FiX,
 } from "react-icons/fi";
 import { FaWhatsapp } from "react-icons/fa";
-import { SITE_CONFIG } from "@/config/general.config";
+import { useStorefrontSettings } from "@/components/StorefrontSettingsProvider";
 
 interface ReviewItem {
   id: number;
@@ -114,6 +114,7 @@ const rawReviews: ReviewItem[] = [
 ];
 
 const CustomerReviewsSection = () => {
+  const settings = useStorefrontSettings();
   const swiperRef = useRef<SwiperType | null>(null);
   const prevRef = useRef<HTMLButtonElement>(null);
   const nextRef = useRef<HTMLButtonElement>(null);
@@ -128,9 +129,9 @@ const CustomerReviewsSection = () => {
   const ratingScore = process.env.NEXT_PUBLIC_RATING_SCORE || "4.9";
   const ratingCountLabel =
     process.env.NEXT_PUBLIC_RATING_COUNT_LABEL || "১,২০০+ সন্তুষ্ট ক্রেতা";
-  const whatsappText = SITE_CONFIG.whatsappText;
-  const whatsappPhone = SITE_CONFIG.whatsappPhone;
-  const whatsappLink = SITE_CONFIG.whatsappLink;
+  const whatsappText = settings.whatsappText;
+  const whatsappPhone = settings.whatsappPhone;
+  const whatsappLink = settings.whatsappLink;
   const buttonText =
     process.env.NEXT_PUBLIC_REVIEWS_BUTTON_TEXT || "অর্ডার করুন";
 

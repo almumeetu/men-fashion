@@ -7,20 +7,29 @@ import FooterSection from "@/fashion4/sections/FooterSection";
 import WhyDifferentSection from "@/fashion4/sections/WhyDifferentSection";
 import StickyMobileBar from "@/fashion4/sections/StickyMobileBar";
 import { fetchLandingProducts } from "@/lib/fetchProducts";
+import { fetchStorefrontSettings } from "@/lib/storeSettings";
+import { StorefrontSettingsProvider } from "@/components/StorefrontSettingsProvider";
+
+export const dynamic = "force-dynamic";
 
 export default async function Home() {
-  const products = await fetchLandingProducts();
+  const [products, settings] = await Promise.all([
+    fetchLandingProducts(),
+    fetchStorefrontSettings(),
+  ]);
 
   return (
-    <main className="min-h-screen bg-frost-50">
-      <HeroSection products={products} />
-      <WhyDifferentSection products={products} />
-      <CustomerReviewsSection />
-      <WhyChooseUsSection />
-      <SizeChartSection products={products} />
-      <OrderFormSection products={products} />
-      <FooterSection />
-      <StickyMobileBar products={products} />
-    </main>
+    <StorefrontSettingsProvider value={settings}>
+      <main className="min-h-screen bg-frost-50">
+        <HeroSection products={products} />
+        <WhyDifferentSection products={products} />
+        <CustomerReviewsSection />
+        <WhyChooseUsSection />
+        <SizeChartSection products={products} />
+        <OrderFormSection products={products} />
+        <FooterSection />
+        <StickyMobileBar products={products} />
+      </main>
+    </StorefrontSettingsProvider>
   );
 }

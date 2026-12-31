@@ -3,7 +3,8 @@
 import { useEffect, useState, useRef } from "react";
 import Image from "next/image";
 import { useStore } from "@/context/StoreContent";
-import { API_BASE_URL, ORDER_CONFIG, SITE_CONFIG } from "@/config/general.config";
+import { API_BASE_URL } from "@/config/general.config";
+import { useStorefrontSettings } from "@/components/StorefrontSettingsProvider";
 import CartItemProduct from "./CartItemProduct";
 import { useRouter } from "next/navigation";
 import {
@@ -38,6 +39,7 @@ const OrderFormSection = ({
   products: initialProducts,
   apiProducts,
 }: OrderFormSectionProps) => {
+  const settings = useStorefrontSettings();
   const router = useRouter();
   const { cartItems, setCartItems } = useStore();
   const [name, setName] = useState("");
@@ -53,37 +55,26 @@ const OrderFormSection = ({
   const phoneInputRef = useRef<HTMLInputElement>(null);
   const addressInputRef = useRef<HTMLInputElement>(null);
 
-  const orderTitle =
-    process.env.NEXT_PUBLIC_ORDER_TITLE || "অর্ডার করতে নিচের ফর্মটি পূরণ করুন";
-  const orderSubtitle =
-    process.env.NEXT_PUBLIC_ORDER_SUBTITLE ||
-    "পণ্য হাতে পেয়ে কোয়ালিটি চেক করে সম্পূর্ণ মূল্য পরিশোধ করুন";
-  const buttonText =
-    process.env.NEXT_PUBLIC_ORDER_BUTTON_TEXT || "অর্ডার কনফার্ম করুন";
+  const orderTitle = settings.orderTitle;
+  const orderSubtitle = settings.orderSubtitle;
+  const buttonText = settings.orderButtonText;
 
   const [shippingMethod, setShippingMethod] = useState("inside_dhaka");
   const shippingOptions: ShippingOption[] = [
     {
       id: "inside_dhaka",
-      label: process.env.NEXT_PUBLIC_SHIPPING_DHAKA_CITY_LABEL || "ঢাকা শহর",
-      price: Number(process.env.NEXT_PUBLIC_SHIPPING_DHAKA_CITY_PRICE || 70),
+      label: settings.dhakaCityLabel,
+      price: settings.dhakaCityPrice,
     },
     {
       id: "outskirts_dhaka",
-      label:
-        process.env.NEXT_PUBLIC_SHIPPING_DHAKA_SUBURBS_LABEL ||
-        "ঢাকার আশেপাশের এলাকা",
-      price: Number(
-        process.env.NEXT_PUBLIC_SHIPPING_DHAKA_SUBURBS_PRICE || 100
-      ),
+      label: settings.dhakaSuburbsLabel,
+      price: settings.dhakaSuburbsPrice,
     },
     {
       id: "outside_dhaka",
-      label:
-        process.env.NEXT_PUBLIC_SHIPPING_OUTSIDE_DHAKA_LABEL || "ঢাকার বাইরে",
-      price: Number(
-        process.env.NEXT_PUBLIC_SHIPPING_OUTSIDE_DHAKA_PRICE || 130
-      ),
+      label: settings.outsideDhakaLabel,
+      price: settings.outsideDhakaPrice,
     },
   ];
 
@@ -188,7 +179,8 @@ const OrderFormSection = ({
   };
 
   const shippingCharge =
-    shippingOptions.find((opt) => opt.id === shippingMethod)?.price || 70;
+    shippingOptions.find((opt) => opt.id === shippingMethod)?.price ??
+    settings.dhakaCityPrice;
 
   const subtotal = totalPriceOfCartItems();
   const total = subtotal + shippingCharge;
@@ -274,10 +266,10 @@ const OrderFormSection = ({
         : `[Selected Variants: ${sizeBreakdown}]`;
 
       const orderPayload: OrderApiData = {
-        customer_id: ORDER_CONFIG.customerId,
-        channel_id: ORDER_CONFIG.channelId,
-        branch_id: ORDER_CONFIG.branchId,
-        organization_id: ORDER_CONFIG.organizationId,
+        customer_id: settings.customerId,
+        channel_id: settings.channelId,
+        branch_id: settings.branchId,
+        organization_id: settings.organizationId,
         amount_due: totalAmount,
         amount_paid: 0,
         amount_change: 0,
@@ -322,9 +314,9 @@ const OrderFormSection = ({
           const variant = getItemVariant(prod);
           const variantId = variant?.id || prod.id;
           const unitPriceObj = variant?.unit_prices?.[0];
-          const resolvedUomId = unitPriceObj?.uom_id ?? ORDER_CONFIG.uomId;
+          const resolvedUomId = unitPriceObj?.uom_id ?? settings.uomId;
           const resolvedUomCode =
-            unitPriceObj?.uom?.abbreviation ?? ORDER_CONFIG.uomCode;
+            unitPriceObj?.uom?.abbreviation ?? settings.uomCode;
           return {
             id: Number(variantId),
             quantity: prod.quantity || 1,
@@ -347,8 +339,8 @@ const OrderFormSection = ({
             },
           ],
           note: fullNote,
-          branch_id: ORDER_CONFIG.branchId,
-          organization_id: ORDER_CONFIG.organizationId,
+          branch_id: settings.branchId,
+          organization_id: settings.organizationId,
         },
       };
 
@@ -360,7 +352,7 @@ const OrderFormSection = ({
         body: JSON.stringify(orderPayload),
       });
 
-      const result = await response.json();
+      const result = await response.json().catch(() => ({}));
 
       if (response.ok) {
         const orderNumber =
@@ -450,17 +442,27 @@ const OrderFormSection = ({
         </div>
 
         {/* Step 1: Select Color & Size */}
-        <div className="mb-8 sm:mb-10">
-          <div className="flex items-center gap-3 mb-4">
-            <span className="w-7 h-7 rounded-[5px] bg-obsidian-900 text-white font-latin text-xs font-bold flex items-center justify-center shrink-0">
+        <div className="mb-8 sm:mb-10 rounded-[5px] border border-ink/15 bg-white p-4 sm:p-6 shadow-card">
+          <div className="flex items-start gap-3 mb-5">
+            <span className="w-8 h-8 rounded-[5px] bg-obsidian-900 text-white font-latin text-xs font-bold flex items-center justify-center shrink-0">
               01
             </span>
-            <h3 className="text-lg sm:text-xl font-semibold text-obsidian-900 font-display">
-              আপনার পছন্দের কালার ও সাইজ নির্বাচন করুন
-            </h3>
+            <div className="min-w-0 flex-1">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h3 className="text-lg sm:text-xl font-semibold text-obsidian-900 font-display">
+                  আপনার পছন্দের রং ও সাইজ বেছে নিন
+                </h3>
+                <span className="shrink-0 rounded-[5px] bg-frost-100 px-2.5 py-1 text-xs font-body text-ink-600">
+                  {selectedItems.length} টি নির্বাচিত
+                </span>
+              </div>
+              <p className="mt-1 text-sm text-ink-500 font-body">
+                প্রতিটি পণ্যের কার্ডে সাইজ নির্বাচন করুন এবং প্রয়োজনমতো পরিমাণ ঠিক করুন।
+              </p>
+            </div>
           </div>
 
-          <div className="grid grid-cols-1 gap-3.5">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-3.5">
             {cartItems && cartItems.length > 0 ? (
               cartItems.map((product, index) => (
                 <CartItemProduct
@@ -471,7 +473,7 @@ const OrderFormSection = ({
                 />
               ))
             ) : (
-              <div className="p-8 text-center text-ink-400 font-body rounded-[5px] border border-ink/15 bg-white">
+              <div className="lg:col-span-2 p-8 text-center text-ink-400 font-body rounded-[5px] border border-ink/15 bg-frost-50">
                 প্রোডাক্ট লোড হচ্ছে...
               </div>
             )}
@@ -490,6 +492,9 @@ const OrderFormSection = ({
                   ডেলিভারি ঠিকানা ও তথ্য
                 </h3>
               </div>
+              <p className="mb-5 text-sm text-ink-500 font-body">
+                অর্ডার নিশ্চিত করতে আপনার নাম, মোবাইল নম্বর ও সম্পূর্ণ ঠিকানা দিন।
+              </p>
 
               <div className="space-y-4">
                 <div>
@@ -585,9 +590,12 @@ const OrderFormSection = ({
               <div className="flex items-center gap-2.5 mb-4">
                 <FiTruck className="w-5 h-5 text-brand-500" />
                 <h3 className="text-lg sm:text-xl font-semibold text-obsidian-900 font-display">
-                  ডেলিভারি এলাকা নির্বাচন করুন
+                  ডেলিভারি এলাকা ও চার্জ
                 </h3>
               </div>
+              <p className="mb-4 text-sm text-ink-500 font-body">
+                আপনার এলাকার জন্য প্রযোজ্য ডেলিভারি চার্জ বেছে নিন।
+              </p>
 
               <div className="rounded-[5px] overflow-hidden border border-ink/15 divide-y divide-ink/10">
                 {shippingOptions.map((opt) => {
@@ -638,7 +646,7 @@ const OrderFormSection = ({
                     03
                   </span>
                   <span className="font-display font-semibold text-base">
-                    অর্ডার সারাংশ
+                    অর্ডার যাচাই ও নিশ্চিত করুন
                   </span>
                 </div>
                 <span className="text-xs text-frost-300 font-body">
@@ -666,7 +674,7 @@ const OrderFormSection = ({
                         </div>
                         <div className="flex-1 min-w-0">
                           <p className="font-display font-semibold text-sm text-obsidian-900 truncate">
-                            {colorInfo.bnName} — {SITE_CONFIG.productSeries}
+                            {colorInfo.bnName} — {settings.productSeries}
                           </p>
                           <p className="font-body text-xs text-ink-500 mt-0.5">
                             সাইজ:{" "}

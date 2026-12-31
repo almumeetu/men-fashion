@@ -14,6 +14,8 @@ import {
 } from "react-icons/fi";
 import { Product } from "@/types/ProductType";
 import { SITE_CONFIG } from "@/config/general.config";
+import { useStorefrontSettings } from "@/components/StorefrontSettingsProvider";
+import { isLegacyDemoProduct } from "@/utils/productUtils";
 import {
   getProductColorInfo,
   getProductImage,
@@ -28,34 +30,35 @@ interface HeroSectionProps {
 const defaultVariants = [
   {
     id: "10",
-    name: `${SITE_CONFIG.brandName} ${SITE_CONFIG.productSeries} — Obsidian Black`,
-    bnName: "অবসিডিয়ান ব্ল্যাক",
-    shortBnName: "ব্ল্যাক",
+    name: `${SITE_CONFIG.brandName} ${SITE_CONFIG.productSeries} — Classic`,
+    bnName: "ক্লাসিক",
+    shortBnName: "ক্লাসিক",
     dotClass: "bg-[#14171C] border-neutral-500",
-    src: "/images/jacket/jacket-black.jpg",
-    fallbackSrc: "/images/jacket/jacket-black.jpg",
+    src: "/images/t-shirt/men-tshirt.webp",
+    fallbackSrc: "/images/t-shirt/men-tshirt.webp",
   },
   {
     id: "11",
-    name: `${SITE_CONFIG.brandName} ${SITE_CONFIG.productSeries} — Alpine Olive`,
-    bnName: "অ্যালপাইন অলিভ",
-    shortBnName: "অলিভ",
+    name: `${SITE_CONFIG.brandName} ${SITE_CONFIG.productSeries} — Premium`,
+    bnName: "প্রিমিয়াম",
+    shortBnName: "প্রিমিয়াম",
     dotClass: "bg-[#3F4A38] border-[#56634D]",
-    src: "/images/jacket/jacket-olive.jpg",
-    fallbackSrc: "/images/jacket/jacket-olive.jpg",
+    src: "/images/t-shirt/ments-tshirt.webp",
+    fallbackSrc: "/images/t-shirt/ments-tshirt.webp",
   },
   {
     id: "12",
-    name: `${SITE_CONFIG.brandName} ${SITE_CONFIG.productSeries} — Midnight Navy`,
-    bnName: "মিডনাইট নেভি",
-    shortBnName: "নেভি",
+    name: `${SITE_CONFIG.brandName} ${SITE_CONFIG.productSeries} — Pair`,
+    bnName: "পেয়ার",
+    shortBnName: "পেয়ার",
     dotClass: "bg-[#1B2B44] border-[#334B6E]",
-    src: "/images/jacket/jacket-navy.jpg",
-    fallbackSrc: "/images/jacket/jacket-navy.jpg",
+    src: "/images/t-shirt/pair-dress.webp",
+    fallbackSrc: "/images/t-shirt/pair-dress.webp",
   },
 ];
 
 const HeroSection = ({ products }: HeroSectionProps) => {
+  const settings = useStorefrontSettings();
   const titlePart1 =
     process.env.NEXT_PUBLIC_HERO_TITLE_PART1 || "তীব্র শীতেও";
   const titlePart2 =
@@ -66,11 +69,7 @@ const HeroSection = ({ products }: HeroSectionProps) => {
   const buttonText =
     process.env.NEXT_PUBLIC_HERO_BUTTON_TEXT || "অর্ডার করুন";
   const watermarkText =
-    process.env.NEXT_PUBLIC_HERO_WATERMARK || SITE_CONFIG.brandName;
-  const trustNote =
-    process.env.NEXT_PUBLIC_HERO_TRUST_NOTE ||
-    "কোনো অগ্রিম পেমেন্ট নয় · পণ্য হাতে পেয়ে চেক করে মূল্য পরিশোধ করুন";
-
+    process.env.NEXT_PUBLIC_HERO_WATERMARK || settings.brandName;
   const specs = [
     {
       Icon: FiThermometer,
@@ -89,7 +88,9 @@ const HeroSection = ({ products }: HeroSectionProps) => {
     },
   ];
 
-  const logoSrc = SITE_CONFIG.logoSrc;
+  const logoSrc = settings.logoSrc.endsWith("frostline-logo-light.svg")
+    ? "/images/brand/frostline-logo-dark.svg"
+    : settings.logoSrc;
 
   const variants =
     products && products.length > 0
@@ -98,7 +99,9 @@ const HeroSection = ({ products }: HeroSectionProps) => {
           const imgSrc = getProductImage(prod, idx);
           return {
             id: prod.id.toString(),
-            name: colorInfo.productTitle || formatProductTitle(prod.name?.en),
+            name: isLegacyDemoProduct(prod)
+              ? `${settings.brandName} ${settings.productSeries} — ${colorInfo.name}`
+              : colorInfo.productTitle || formatProductTitle(prod.name?.en),
             bnName: colorInfo.bnName,
             shortBnName: colorInfo.shortBnName,
             dotClass: colorInfo.dotClass,
@@ -178,14 +181,14 @@ const HeroSection = ({ products }: HeroSectionProps) => {
   };
 
   return (
-    <div className="relative overflow-hidden bg-obsidian-900 text-white">
+    <div className="relative overflow-hidden bg-[#f3f0e9] text-obsidian-900">
       {/* Clean Sticky Header */}
-      <header className="sticky top-0 z-40 border-b border-white/[0.08] bg-obsidian-900/90 backdrop-blur-md">
+      <header className="sticky top-0 z-40 border-b border-obsidian-900/[0.08] bg-[#f7f4ee]/90 backdrop-blur-md">
         <div className="container-x h-16 sm:h-[72px] flex items-center justify-between gap-4">
           <Link href="/" className="flex items-center shrink-0">
             <Image
               src={logoSrc}
-              alt={`${SITE_CONFIG.brandName} Outerwear`}
+              alt={`${settings.brandName} Outerwear`}
               width={204}
               height={40}
               unoptimized
@@ -194,21 +197,21 @@ const HeroSection = ({ products }: HeroSectionProps) => {
             />
           </Link>
 
-          <nav className="hidden md:flex items-center gap-8 text-xs font-body uppercase tracking-[0.12em] text-frost-300">
-            <Link href="#features" className="hover:text-white transition-colors">
-              ফিচারসমূহ
+          <nav className="hidden md:flex items-center gap-8 text-xs font-body uppercase tracking-[0.12em] text-ink-600">
+            <Link href="#features" className="hover:text-obsidian-900 transition-colors">
+              Features
             </Link>
-            <Link href="#reviews" className="hover:text-white transition-colors">
-              রিভিউ
+            <Link href="#reviews" className="hover:text-obsidian-900 transition-colors">
+              Reviews
             </Link>
-            <Link href="#size-chart" className="hover:text-white transition-colors">
-              সাইজ চার্ট
+            <Link href="#size-chart" className="hover:text-obsidian-900 transition-colors">
+              Size Guide
             </Link>
           </nav>
 
           <Link
             href="#order"
-            className="inline-flex items-center gap-2 rounded-[5px] bg-brand-500 hover:bg-brand-600 border border-brand-400/40 px-4 sm:px-5 h-9 sm:h-10 text-xs sm:text-sm font-display font-semibold text-white transition-colors shrink-0"
+            className="inline-flex items-center gap-2 rounded-full bg-[#a76b43] hover:bg-[#895535] px-4 sm:px-5 h-9 sm:h-10 text-xs sm:text-sm font-display font-semibold text-white transition-colors shrink-0"
           >
             <FiShoppingBag className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
             <span>{buttonText}</span>
@@ -216,42 +219,49 @@ const HeroSection = ({ products }: HeroSectionProps) => {
         </div>
       </header>
 
-      {/* Atmospheric Grid & Subtle Warm Glow */}
+      {/* Soft editorial texture and warm light */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="absolute inset-0 bg-grid-dark opacity-70" />
-        <div className="absolute -top-24 -right-24 w-[500px] h-[500px] bg-brand-500/[0.11] blur-[130px]" />
-        <div className="absolute inset-x-0 bottom-0 flex items-end justify-center opacity-[0.03] select-none">
-          <span className="font-latin font-bold text-[96px] sm:text-[160px] lg:text-[230px] leading-none tracking-[0.22em] uppercase text-white whitespace-nowrap translate-y-6">
+        <div className="absolute inset-0 bg-grid-light opacity-40" />
+        <div className="absolute -top-32 right-0 h-[520px] w-[520px] rounded-full bg-[#c3a687]/15 blur-[140px]" />
+        <div className="absolute inset-x-0 bottom-0 flex items-end justify-center opacity-[0.035] select-none">
+          <span className="font-latin font-bold text-[96px] sm:text-[160px] lg:text-[230px] leading-none tracking-[0.22em] uppercase text-obsidian-900 whitespace-nowrap translate-y-6">
             {watermarkText}
           </span>
         </div>
       </div>
 
       {/* Hero Split */}
-      <section className="relative z-10 py-10 sm:py-16 lg:py-20">
+      <section className="relative z-10 py-5 sm:py-8 lg:py-10">
         <div className="container-x">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-            {/* Left Column: Clean Headline & Specs */}
-            <div className="lg:col-span-6 order-2 lg:order-1 text-center lg:text-left">
+          <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12 lg:gap-10">
+            {/* Left Column: Editorial product story */}
+            <div className="order-2 text-center lg:order-1 lg:col-span-5 lg:text-left">
               <div className="max-w-xl mx-auto lg:mx-0">
-                <h1 className="heading-hero mb-5">
-                  <span className="block text-gradient">{titlePart1}</span>
-                  <span className="block mt-1 text-white">{titlePart2}</span>
+                <div className="mb-4 flex items-center justify-center gap-2.5 lg:justify-start">
+                  <span className="h-px w-7 bg-[#a76b43]" />
+                  <span className="font-latin text-[10px] font-semibold uppercase tracking-[0.22em] text-[#94603d] sm:text-[11px]">
+                    {settings.brandName} · Premium outerwear
+                  </span>
+                </div>
+
+                <h1 className="mb-4 font-display text-[24px] font-semibold leading-[1.28] tracking-[-0.025em] text-obsidian-900 sm:text-[32px] lg:text-[38px]">
+                  <span className="block text-[#a76b43]">{titlePart1}</span>
+                  <span className="mt-0.5 block">{titlePart2}</span>
                 </h1>
 
-                <p className="font-body text-[15px] sm:text-lg text-frost-300/90 leading-[1.82] mb-8">
+                <p className="mb-5 font-body text-[14px] leading-[1.75] text-ink-600 sm:text-[15px]">
                   {description}
                 </p>
 
-                {/* 3-Column Spec Bar (5px radius) */}
-                <div className="grid grid-cols-3 rounded-[5px] overflow-hidden border border-white/15 bg-white/[0.03] divide-x divide-white/15 mb-8 max-w-md mx-auto lg:mx-0">
+                {/* Three key product details */}
+                <div className="mb-5 grid max-w-lg grid-cols-3 gap-2 mx-auto lg:mx-0">
                   {specs.map(({ Icon, value, label }, idx) => (
-                    <div key={idx} className="px-3 py-3 text-center">
-                      <Icon className="w-4 h-4 text-brand-300 mx-auto mb-1" />
-                      <p className="font-latin text-xs sm:text-sm font-semibold text-white">
+                    <div key={idx} className="rounded-xl border border-[#e4ded3] bg-white/75 px-2 py-3 text-center shadow-[0_4px_16px_rgba(20,23,28,0.035)] sm:px-3">
+                      <Icon className="mx-auto mb-1.5 h-4 w-4 text-[#a76b43]" />
+                      <p className="font-latin text-[11px] font-semibold text-obsidian-900 sm:text-xs">
                         {value}
                       </p>
-                      <p className="font-body text-[11px] text-frost-300/75">
+                      <p className="font-body text-[10px] leading-snug text-ink-500 sm:text-[11px]">
                         {label}
                       </p>
                     </div>
@@ -259,59 +269,56 @@ const HeroSection = ({ products }: HeroSectionProps) => {
                 </div>
 
                 {/* Live API Price Display */}
-                <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3.5 mb-7">
+                <div className="mb-5 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
                   <div className="flex items-baseline gap-3">
-                    <span className="font-latin text-3xl sm:text-4xl font-bold text-white tracking-tight">
+                    <span className="font-latin text-3xl font-bold tracking-tight text-obsidian-900 sm:text-4xl">
                       ৳{pricing.sellingPrice.toLocaleString("en-US")}
                     </span>
                     {pricing.regularPrice > pricing.sellingPrice && (
-                      <span className="font-latin text-base sm:text-lg text-frost-300/50 line-through">
+                      <span className="font-latin text-base text-ink-400 line-through sm:text-lg">
                         ৳{pricing.regularPrice.toLocaleString("en-US")}
                       </span>
                     )}
                   </div>
                   {discountPct > 0 && (
-                    <span className="inline-flex items-center rounded-[5px] bg-brand-500/15 border border-brand-400/50 px-2.5 py-1 text-xs font-display font-semibold text-brand-300">
+                    <span className="inline-flex items-center rounded-full border border-[#c79b78]/50 bg-[#eadbcf] px-3 py-1.5 text-xs font-display font-semibold text-[#895535]">
                       {discountPct}% ছাড়
                     </span>
                   )}
                 </div>
 
                 {/* CTAs */}
-                <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center lg:justify-start gap-3.5">
-                  <Link href="#order" className="btn btn-primary px-9">
+                <div className="flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center lg:justify-start">
+                  <Link href="#order" className="inline-flex h-12 items-center justify-center gap-2.5 rounded-full bg-[#a76b43] px-7 font-display text-sm font-semibold text-white shadow-[0_10px_24px_rgba(167,107,67,0.22)] transition hover:bg-[#895535] sm:px-8">
                     <FiShoppingBag className="w-4 h-4 shrink-0" />
                     <span>{buttonText}</span>
                     <FiArrowRight className="w-4 h-4 shrink-0" />
                   </Link>
-                  <Link href="#size-chart" className="btn btn-ghost-dark px-7">
+                  <Link href="#size-chart" className="inline-flex h-12 items-center justify-center rounded-full border border-[#cfc8bc] bg-white/50 px-6 font-display text-sm font-semibold text-obsidian-900 transition hover:border-obsidian-900/30 hover:bg-white">
                     <span>সাইজ চার্ট দেখুন</span>
                   </Link>
                 </div>
 
-                <p className="mt-5 text-xs sm:text-sm text-frost-300/70 font-body">
-                  ✓ {trustNote}
-                </p>
               </div>
             </div>
 
-            {/* Right Column: Jacket Showcase Slider (5px radius) */}
-            <div className="lg:col-span-6 order-1 lg:order-2 flex flex-col items-center">
+            {/* Right Column: Premium jacket showcase */}
+            <div className="order-1 flex flex-col items-center lg:order-2 lg:col-span-7">
               <div
-                className="w-full max-w-md sm:max-w-[500px] group select-none"
+                className="group w-full max-w-sm select-none sm:max-w-[420px]"
                 onMouseEnter={() => setIsPaused(true)}
                 onMouseLeave={() => setIsPaused(false)}
                 onTouchStart={handleTouchStart}
                 onTouchEnd={handleTouchEnd}
               >
-                <div className="relative aspect-square w-full rounded-[5px] overflow-hidden bg-obsidian-800 border border-white/15 shadow-lift">
+                <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[14px] border border-white bg-[#d8d5cf] shadow-[0_20px_50px_rgba(28,31,29,0.15)]">
                   <Image
                     key={selectedVariant?.id}
                     src={imgSrc || selectedVariant?.src}
                     alt={selectedVariant?.name || "Winter Jacket"}
                     fill
-                    sizes="(max-width: 768px) 92vw, 500px"
-                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                    sizes="(max-width: 768px) 92vw, 580px"
+                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.025]"
                     priority
                     onError={() => {
                       if (selectedVariant?.fallbackSrc) {
@@ -320,12 +327,12 @@ const HeroSection = ({ products }: HeroSectionProps) => {
                     }}
                   />
 
-                  <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-obsidian-950/75 via-obsidian-950/20 to-transparent" />
+                  <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-obsidian-950/75 via-obsidian-950/20 to-transparent" />
 
                   {/* Active Colorway Tag */}
-                  <div className="absolute top-3.5 left-3.5 z-10 inline-flex items-center gap-2 rounded-[5px] bg-obsidian-950/85 border border-white/20 px-3 py-1.5 backdrop-blur-md">
+                  <div className="absolute left-4 top-4 z-10 inline-flex items-center gap-2 rounded-full border border-white/20 bg-obsidian-950/75 px-3.5 py-2 backdrop-blur-md sm:left-5 sm:top-5">
                     <span
-                      className={`w-2.5 h-2.5 rounded-[2px] border ${selectedVariant?.dotClass}`}
+                      className={`h-2.5 w-2.5 rounded-full border ${selectedVariant?.dotClass}`}
                     />
                     <span className="font-body text-xs text-white font-medium">
                       {selectedVariant?.bnName}
@@ -333,7 +340,7 @@ const HeroSection = ({ products }: HeroSectionProps) => {
                   </div>
 
                   {/* Price Tag from API */}
-                  <div className="absolute top-3.5 right-3.5 z-10 inline-flex items-center gap-2 rounded-[5px] bg-white px-3 py-1.5 shadow-md">
+                  <div className="absolute right-4 top-4 z-10 inline-flex items-center gap-2 rounded-full bg-white/95 px-3.5 py-2 shadow-lg backdrop-blur-sm sm:right-5 sm:top-5">
                     {pricing.regularPrice > pricing.sellingPrice && (
                       <span className="text-xs text-ink-400 line-through font-latin">
                         ৳{pricing.regularPrice.toLocaleString("en-US")}
@@ -354,7 +361,7 @@ const HeroSection = ({ products }: HeroSectionProps) => {
                           prevSlide();
                         }}
                         aria-label="Previous slide"
-                        className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-[5px] bg-obsidian-950/80 hover:bg-obsidian-950 border border-white/25 text-white flex items-center justify-center transition-all opacity-90 sm:opacity-0 group-hover:opacity-100 cursor-pointer z-10"
+                        className="absolute left-3 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/30 bg-obsidian-950/75 text-white opacity-90 transition-all hover:bg-obsidian-950 sm:left-5 sm:opacity-0 sm:group-hover:opacity-100"
                       >
                         <FiChevronLeft className="w-5 h-5" />
                       </button>
@@ -366,7 +373,7 @@ const HeroSection = ({ products }: HeroSectionProps) => {
                           nextSlide();
                         }}
                         aria-label="Next slide"
-                        className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-[5px] bg-obsidian-950/80 hover:bg-obsidian-950 border border-white/25 text-white flex items-center justify-center transition-all opacity-90 sm:opacity-0 group-hover:opacity-100 cursor-pointer z-10"
+                        className="absolute right-3 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/30 bg-obsidian-950/75 text-white opacity-90 transition-all hover:bg-obsidian-950 sm:right-5 sm:opacity-0 sm:group-hover:opacity-100"
                       >
                         <FiChevronRight className="w-5 h-5" />
                       </button>
@@ -387,7 +394,7 @@ const HeroSection = ({ products }: HeroSectionProps) => {
                           aria-label={`Go to slide ${dotIdx + 1}`}
                           className={`h-1 rounded-[2px] transition-all duration-300 cursor-pointer ${
                             currentIndex === dotIdx
-                              ? "w-8 bg-brand-400"
+                              ? "w-8 bg-[#d1a880]"
                               : "w-3 bg-white/40 hover:bg-white/75"
                           }`}
                         />
@@ -396,9 +403,9 @@ const HeroSection = ({ products }: HeroSectionProps) => {
                   )}
                 </div>
 
-                {/* Colorway Selector Strip (5px radius) */}
+                {/* Colorway Selector */}
                 {variants.length > 1 && (
-                  <div className="mt-3 grid grid-cols-3 rounded-[5px] overflow-hidden border border-white/15 divide-x divide-white/15 bg-obsidian-950/50">
+                  <div className="mt-2.5 grid grid-cols-3 gap-2">
                     {variants.map((variant, vIdx) => {
                       const isSelected = currentIndex === vIdx;
                       return (
@@ -406,18 +413,18 @@ const HeroSection = ({ products }: HeroSectionProps) => {
                           key={variant.id}
                           type="button"
                           onClick={() => handleSelectVariant(vIdx)}
-                          className={`flex items-center gap-2.5 p-2.5 transition-all cursor-pointer text-left ${
+                          className={`flex items-center gap-2 rounded-xl border p-2 text-left transition-all ${
                             isSelected
-                              ? "bg-white/[0.12] border-t-2 border-t-brand-400"
-                              : "hover:bg-white/[0.05] border-t-2 border-t-transparent"
+                              ? "border-[#c9b49c] bg-white shadow-[0_7px_22px_rgba(28,31,29,0.08)]"
+                              : "border-[#e4ded3] bg-white/55 hover:bg-white/90"
                           }`}
                         >
-                          <div className="relative w-10 h-10 sm:w-11 sm:h-11 rounded-[5px] overflow-hidden bg-obsidian-800 shrink-0 border border-white/10">
+                          <div className="relative h-9 w-9 shrink-0 overflow-hidden rounded-lg bg-[#ddd8ce]">
                             <Image
                               src={variant.src}
                               alt={variant.name}
                               fill
-                              sizes="44px"
+                              sizes="36px"
                               className="object-cover"
                               onError={(e) => {
                                 const target = e.target as HTMLImageElement;
@@ -428,20 +435,17 @@ const HeroSection = ({ products }: HeroSectionProps) => {
                           <div className="min-w-0">
                             <span className="flex items-center gap-1.5">
                               <span
-                                className={`w-2 h-2 rounded-[2px] border shrink-0 ${variant.dotClass}`}
+                                className={`h-2 w-2 shrink-0 rounded-full border ${variant.dotClass}`}
                               />
                               <span
-                                className={`text-xs font-display truncate ${
+                                className={`text-[11px] font-display truncate ${
                                   isSelected
-                                    ? "text-white font-semibold"
-                                    : "text-frost-300 font-medium"
+                                    ? "font-semibold text-obsidian-900"
+                                    : "font-medium text-ink-500"
                                 }`}
                               >
                                 {variant.shortBnName}
                               </span>
-                            </span>
-                            <span className="block text-[10px] font-latin uppercase tracking-wider text-frost-300/60 mt-0.5 truncate">
-                              {isSelected ? "Active" : "Select"}
                             </span>
                           </div>
                         </button>

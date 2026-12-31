@@ -5,44 +5,46 @@ import Link from "next/link";
 import { FiShoppingBag } from "react-icons/fi";
 import { Product } from "@/types/ProductType";
 import { getProductColorInfo, getProductImage } from "@/utils/productUtils";
+import { useStorefrontSettings } from "@/components/StorefrontSettingsProvider";
 
 interface WhyDifferentSectionProps {
   products?: Product[];
 }
 
 const WhyDifferentSection = ({ products }: WhyDifferentSectionProps) => {
+  const settings = useStorefrontSettings();
   const title =
     process.env.NEXT_PUBLIC_WHY_DIFFERENT_TITLE ||
-    "কেন FROSTLINE অ্যাপেক্স পার্কা অন্যদের থেকে আলাদা";
+    `${settings.brandName} ${settings.productSeries} কেন আলাদা`;
   const subtitle =
     process.env.NEXT_PUBLIC_WHY_DIFFERENT_SUBTITLE ||
-    "প্রতিটি স্টিচ, জিপার ও লাইনিং বাছাই করা হয়েছে বাংলাদেশের শীত ও দৈনন্দিন স্মার্ট লুকের কথা মাথায় রেখে।";
+    "শীতের সুরক্ষা, আরাম ও স্মার্ট লুক—প্রতিটি সেলাই, জিপার ও ইনসুলেশন স্তরে রয়েছে যত্নের ছোঁয়া।";
   const detailImage =
     process.env.NEXT_PUBLIC_WHY_DIFFERENT_DETAIL_IMAGE ||
     "/images/jacket/jacket-detail.jpg";
   const detailCaption =
     process.env.NEXT_PUBLIC_WHY_DIFFERENT_DETAIL_CAPTION ||
-    "রিপস্টপ ওয়াটার-রেপেলেন্ট শেল · সিলড জিপার · পোলার ফ্লিস";
+    "রিপস্টপ ওয়াটার-রেপেলেন্ট শেল · PU-সিলড জিপার · পোলার ফ্লিস লাইনিং";
   const buttonText =
     process.env.NEXT_PUBLIC_WHY_DIFFERENT_BUTTON_TEXT || "অর্ডার করুন";
 
   const features = [
     process.env.NEXT_PUBLIC_WHY_DIFFERENT_FEATURE_1 ||
-      "ওয়াটার-রেপেলেন্ট ও উইন্ডপ্রুফ ম্যাট আউটার শেল",
+      "বৃষ্টি ও বাতাস প্রতিরোধী ম্যাট রিপস্টপ আউটার শেল",
     process.env.NEXT_PUBLIC_WHY_DIFFERENT_FEATURE_2 ||
-      "380 GSM হাই-ডেনসিটি থার্মাল ইনসুলেশন ফিলিং",
+      "380 GSM উচ্চ-ঘনত্বের থার্মাল ইনসুলেশন—শীতজুড়ে আরামদায়ক উষ্ণতা",
     process.env.NEXT_PUBLIC_WHY_DIFFERENT_FEATURE_3 ||
-      "ভেতরে আল্ট্রা-সফট ও উষ্ণ পোলার ফ্লিস লাইনিং",
+      "ভেতরে নরম ব্রাশড পোলার ফ্লিস লাইনিং—আরাম ও উষ্ণতার জন্য",
     process.env.NEXT_PUBLIC_WHY_DIFFERENT_FEATURE_4 ||
-      "ডিট্যাচেবল স্ট্রাকচার্ড স্টর্ম হুড ও হাই-কলার প্রটেকশন",
+      "খুলে নেওয়া যায় এমন স্ট্রাকচার্ড স্টর্ম হুড ও উঁচু স্ট্যান্ড কলার",
     process.env.NEXT_PUBLIC_WHY_DIFFERENT_FEATURE_5 ||
-      "সিলড ম্যাট ওয়াটারপ্রুফ জিপার ও রিইনফোর্সড সেলাই",
+      "PU-সিলড ম্যাট ওয়াটারপ্রুফ জিপার ও মজবুত ডাবল-স্টিচ সেলাই",
     process.env.NEXT_PUBLIC_WHY_DIFFERENT_FEATURE_6 ||
-      "অ্যাডজাস্টেবল ভেলক্রো স্টর্ম কাফ — বাতাস ঢুকতে দেয় না",
+      "অ্যাডজাস্টেবল ভেলক্রো স্টর্ম কাফ—ঠান্ডা বাতাসের প্রবেশ কমায়",
     process.env.NEXT_PUBLIC_WHY_DIFFERENT_FEATURE_7 ||
-      "গভীর সাইড পকেট ও নিরাপদ ইনার চেস্ট পকেট",
+      "ফ্লিস-লাইন্ড গভীর হ্যান্ড পকেট ও নিরাপদ ইনার চেস্ট পকেট",
     process.env.NEXT_PUBLIC_WHY_DIFFERENT_FEATURE_8 ||
-      "M, L, XL, XXL — আধুনিক টেইলর্ড ফিট সাইজ",
+      "M, L, XL, XXL সাইজে—শীতের পোশাকের ওপর পরার উপযোগী টেইলর্ড ফিট",
   ].filter(Boolean);
 
   const fallbackGallery = [

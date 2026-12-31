@@ -3,17 +3,20 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { Suspense } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { FiCheck, FiHome, FiPhone } from "react-icons/fi";
-import { SITE_CONFIG } from "@/config/general.config";
+import { API_BASE_URL } from "@/config/general.config";
+import { StorefrontSettingsProvider, useStorefrontSettings } from "@/components/StorefrontSettingsProvider";
+import { DEFAULT_STOREFRONT_SETTINGS, normalizeStorefrontSettings, type StorefrontSettings } from "@/lib/storeSettings";
 
 function OrderCompleteContent() {
   const searchParams = useSearchParams();
   const orderNumber = searchParams.get("orderNumber");
   const message = searchParams.get("message");
-  const phone = SITE_CONFIG.helplinePhone;
-  const logoSrc = SITE_CONFIG.logoSrc;
-  const brandName = SITE_CONFIG.brandName;
+  const settings = useStorefrontSettings();
+  const phone = settings.helplinePhone;
+  const logoSrc = settings.logoSrc;
+  const brandName = settings.brandName;
 
   return (
     <div className="min-h-screen bg-obsidian-900 bg-grid-dark flex flex-col justify-center items-center px-4 py-12 relative overflow-hidden">
@@ -113,6 +116,13 @@ function OrderCompleteContent() {
 }
 
 export default function OrderCompletePage() {
+  const [settings, setSettings] = useState<StorefrontSettings>(DEFAULT_STOREFRONT_SETTINGS);
+  useEffect(() => {
+    fetch(`${API_BASE_URL}/settings`)
+      .then((response) => response.ok ? response.json() : null)
+      .then((payload) => { if (payload) setSettings(normalizeStorefrontSettings(payload)); })
+      .catch(() => undefined);
+  }, []);
   return (
     <Suspense
       fallback={
@@ -121,7 +131,9 @@ export default function OrderCompletePage() {
         </div>
       }
     >
-      <OrderCompleteContent />
+      <StorefrontSettingsProvider value={settings}>
+        <OrderCompleteContent />
+      </StorefrontSettingsProvider>
     </Suspense>
   );
 }

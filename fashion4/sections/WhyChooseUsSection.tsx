@@ -3,47 +3,48 @@
 import Link from "next/link";
 import { FiShoppingBag } from "react-icons/fi";
 import { FaWhatsapp } from "react-icons/fa";
-import { SITE_CONFIG } from "@/config/general.config";
+import { useStorefrontSettings } from "@/components/StorefrontSettingsProvider";
 
 const WhyChooseUsSection = () => {
+  const settings = useStorefrontSettings();
   const title =
     process.env.NEXT_PUBLIC_WHY_CHOOSE_TITLE ||
-    `কেন ${SITE_CONFIG.brandName} থেকে নিবেন?`;
+    `${settings.brandName} পার্কা কেন বেছে নেবেন?`;
   const buttonText =
     process.env.NEXT_PUBLIC_WHY_CHOOSE_BUTTON_TEXT || "অর্ডার করুন";
-  const whatsappText = SITE_CONFIG.whatsappText;
-  const whatsappPhone = SITE_CONFIG.whatsappPhone;
-  const whatsappLink = SITE_CONFIG.whatsappLink;
+  const whatsappText = settings.whatsappText;
+  const whatsappPhone = settings.whatsappPhone;
+  const whatsappLink = settings.whatsappLink;
 
   const reasons = [
     process.env.NEXT_PUBLIC_WHY_CHOOSE_1 ||
-      "১০০% অরিজিনাল এক্সপোর্ট গ্রেড ফেব্রিক, কালার ও ফিনিশিংয়ের নিশ্চয়তা।",
+      "রপ্তানিযোগ্য মানের টেকনিক্যাল শেল ফেব্রিক, রঙের স্থায়িত্ব ও মজবুত হার্ডওয়্যারের নিশ্চয়তা।",
     process.env.NEXT_PUBLIC_WHY_CHOOSE_2 ||
-      "প্রতিটি জ্যাকেট কড়া কোয়ালিটি কন্ট্রোল ও ডাবল-স্টিচ চেক করে প্যাকিং করা হয়।",
+      "প্রতিটি পার্কা পাঠানোর আগে সেলাই, জিপার ও থার্মাল ইনসুলেশন—সবকিছু বহু ধাপে যত্নসহকারে পরীক্ষা করা হয়।",
     process.env.NEXT_PUBLIC_WHY_CHOOSE_3 ||
-      "মধ্যস্বত্বভোগী ছাড়াই সরাসরি নিজেদের স্টুডিও কালেকশন — প্রিমিয়াম মান, সাশ্রয়ী দাম।",
+      "স্টুডিও থেকে সরাসরি আপনার কাছে—মধ্যস্বত্বভোগী ছাড়াই, প্রিমিয়াম মান সাশ্রয়ী দামে।",
     process.env.NEXT_PUBLIC_WHY_CHOOSE_4 ||
-      "সারাদেশে ২-৩ দিনে দ্রুত হোম ডেলিভারি ও হাতে পেয়ে চেক করে পেমেন্টের সুবিধা।",
+      "সারাদেশে ২–৩ দিনের মধ্যে হোম ডেলিভারি; ক্যাশ অন ডেলিভারি এবং পণ্য হাতে পেয়ে যাচাইয়ের সুবিধা।",
     process.env.NEXT_PUBLIC_WHY_CHOOSE_5 ||
-      "সাইজ বা ফিটিংসে যেকোনো সমস্যা হলে ৩ দিনের মধ্যে ঝামেলামুক্ত ফ্রি এক্সচেঞ্জ।",
+      "সাইজ পরিবর্তন দরকার? ৩ দিনের মধ্যে উপভোগ করুন ঝামেলাহীন ফ্রি এক্সচেঞ্জ।",
   ].filter(Boolean);
 
   const stats = [
     {
       value: process.env.NEXT_PUBLIC_WHY_CHOOSE_STAT_1_VALUE || "100%",
-      label: process.env.NEXT_PUBLIC_WHY_CHOOSE_STAT_1_LABEL || "কোয়ালিটি গ্যারান্টি",
+      label: process.env.NEXT_PUBLIC_WHY_CHOOSE_STAT_1_LABEL || "মান যাচাই করা",
     },
     {
       value: process.env.NEXT_PUBLIC_WHY_CHOOSE_STAT_2_VALUE || "2-3",
-      label: process.env.NEXT_PUBLIC_WHY_CHOOSE_STAT_2_LABEL || "দিনে হোম ডেলিভারি",
+      label: process.env.NEXT_PUBLIC_WHY_CHOOSE_STAT_2_LABEL || "দিনে ডেলিভারি",
     },
     {
       value: process.env.NEXT_PUBLIC_WHY_CHOOSE_STAT_3_VALUE || "3 DAYS",
-      label: process.env.NEXT_PUBLIC_WHY_CHOOSE_STAT_3_LABEL || "ফ্রি এক্সচেঞ্জ সুবিধা",
+      label: process.env.NEXT_PUBLIC_WHY_CHOOSE_STAT_3_LABEL || "ফ্রি সাইজ এক্সচেঞ্জ",
     },
     {
       value: process.env.NEXT_PUBLIC_WHY_CHOOSE_STAT_4_VALUE || "COD",
-      label: process.env.NEXT_PUBLIC_WHY_CHOOSE_STAT_4_LABEL || "হাতে পেয়ে পেমেন্ট",
+      label: process.env.NEXT_PUBLIC_WHY_CHOOSE_STAT_4_LABEL || "পণ্য হাতে পেয়ে পেমেন্ট",
     },
   ];
 

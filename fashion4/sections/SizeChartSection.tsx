@@ -5,14 +5,14 @@ import Link from "next/link";
 import { FiCheck, FiPhone, FiShoppingBag } from "react-icons/fi";
 import { FaWhatsapp } from "react-icons/fa";
 import { Product } from "@/types/ProductType";
-import { SITE_CONFIG } from "@/config/general.config";
-import { isLegacyDemoProduct } from "@/utils/productUtils";
+import { useStorefrontSettings } from "@/components/StorefrontSettingsProvider";
 
 interface SizeChartSectionProps {
   products?: Product[];
 }
 
 const SizeChartSection = ({ products }: SizeChartSectionProps) => {
+  const settings = useStorefrontSettings();
   const title =
     process.env.NEXT_PUBLIC_SIZE_CHART_TITLE || "জ্যাকেট সাইজ চার্ট নির্দেশিকা";
   const subtitle =
@@ -21,16 +21,15 @@ const SizeChartSection = ({ products }: SizeChartSectionProps) => {
   const noteText =
     process.env.NEXT_PUBLIC_SIZE_CHART_NOTE ||
     "অর্ডার করার আগে নিচের চার্ট থেকে আপনার সঠিক সাইজ মিলিয়ে নিন। সাইজে কোনো সমস্যা হলে ৩ দিনের ভেতরে সহজেই এক্সচেঞ্জ করে নিতে পারবেন। প্রয়োজনে যোগাযোগ করুনঃ";
-  const phone = SITE_CONFIG.helplinePhone;
-  const whatsappText = SITE_CONFIG.whatsappText;
-  const whatsappPhone = SITE_CONFIG.whatsappPhone;
-  const whatsappLink = SITE_CONFIG.whatsappLink;
+  const phone = settings.helplinePhone;
+  const whatsappText = settings.whatsappText;
+  const whatsappPhone = settings.whatsappPhone;
+  const whatsappLink = settings.whatsappLink;
   const buttonText =
     process.env.NEXT_PUBLIC_SIZE_CHART_BUTTON_TEXT || "অর্ডার করুন";
 
   const apiSizeChart = products?.find(
     (p) =>
-      (SITE_CONFIG.useApiMedia || !isLegacyDemoProduct(p)) &&
       p.media?.some((m) => m.collection_name === "size_chart" && m.original_url)
   )?.media?.find((m) => m.collection_name === "size_chart")?.original_url;
 
@@ -56,7 +55,7 @@ const SizeChartSection = ({ products }: SizeChartSectionProps) => {
             <div className="flex-1 rounded-[5px] border border-ink/15 overflow-hidden bg-white shadow-card">
               <div className="px-5 py-4 bg-obsidian-900 text-white flex items-center justify-between gap-2">
                 <span className="font-display font-semibold text-sm sm:text-base">
-                  মেজারমেন্ট চার্ট ({SITE_CONFIG.productSeries})
+                  মেজারমেন্ট চার্ট ({settings.productSeries})
                 </span>
                 <span className="text-xs font-body text-frost-300">
                   সকল মাপ ইঞ্চিতে

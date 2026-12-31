@@ -4,13 +4,14 @@ import Image from "next/image";
 import Link from "next/link";
 import { FiPhone } from "react-icons/fi";
 import { FaWhatsapp } from "react-icons/fa";
-import { SITE_CONFIG } from "@/config/general.config";
+import { useStorefrontSettings } from "@/components/StorefrontSettingsProvider";
 
 const FooterSection = () => {
-  const phone = SITE_CONFIG.helplinePhone;
-  const whatsappPhone = SITE_CONFIG.whatsappPhone;
-  const whatsappLink = SITE_CONFIG.whatsappLink;
-  const logoSrc = SITE_CONFIG.logoSrc;
+  const settings = useStorefrontSettings();
+  const phone = settings.helplinePhone;
+  const whatsappPhone = settings.whatsappPhone;
+  const whatsappLink = settings.whatsappLink;
+  const logoSrc = settings.logoSrc;
   const tagline =
     process.env.NEXT_PUBLIC_FOOTER_TAGLINE ||
     "তীব্র শীতের জন্য প্রিমিয়াম ওয়াটার-রেপেলেন্ট, উইন্ডপ্রুফ এবং 380 GSM থার্মাল ইনসুলেটেড আউটারওয়্যার কালেকশন।";
@@ -20,7 +21,7 @@ const FooterSection = () => {
   const currentYear = new Date().getFullYear();
   const copyright =
     process.env.NEXT_PUBLIC_FOOTER_COPYRIGHT ||
-    `${SITE_CONFIG.brandName} © ${currentYear}. All Rights Reserved.`;
+    `${settings.brandName} © ${currentYear}. All Rights Reserved.`;
 
   return (
     <footer className="bg-obsidian-950 text-frost-300 border-t border-white/10 pb-24 lg:pb-0">
@@ -29,7 +30,7 @@ const FooterSection = () => {
           <div className="md:col-span-5">
             <Image
               src={logoSrc}
-              alt={`${SITE_CONFIG.brandName} Outerwear`}
+              alt={`${settings.brandName} Outerwear`}
               width={200}
               height={40}
               unoptimized
@@ -42,27 +43,27 @@ const FooterSection = () => {
 
           <div className="md:col-span-3">
             <h4 className="font-display text-xs uppercase tracking-[0.14em] font-semibold text-white mb-3.5">
-              দ্রুত লিংক
+              Quick Links
             </h4>
             <ul className="space-y-2.5 text-sm font-body text-frost-300/75">
               <li>
                 <Link href="#features" className="hover:text-white transition-colors">
-                  ফিচার ও ম্যাটেরিয়াল
+                  Features & Materials
                 </Link>
               </li>
               <li>
                 <Link href="#reviews" className="hover:text-white transition-colors">
-                  কাস্টমার রিভিউ
+                  Customer Reviews
                 </Link>
               </li>
               <li>
                 <Link href="#size-chart" className="hover:text-white transition-colors">
-                  সাইজ চার্ট নির্দেশিকা
+                  Size Guide
                 </Link>
               </li>
               <li>
                 <Link href="#order" className="hover:text-white transition-colors">
-                  অর্ডার করুন
+                  Order Now
                 </Link>
               </li>
             </ul>
@@ -70,7 +71,7 @@ const FooterSection = () => {
 
           <div className="md:col-span-4">
             <h4 className="font-display text-xs uppercase tracking-[0.14em] font-semibold text-white mb-3.5">
-              সাপোর্ট ও যোগাযোগ
+              Support & Contact
             </h4>
             <div className="space-y-2.5 text-sm font-body">
               <a
@@ -100,8 +101,19 @@ const FooterSection = () => {
 
         <div className="mt-10 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-frost-300/60 font-body">
           <p>{copyright.replace("{year}", currentYear.toString())}</p>
-          <p>ক্যাশ অন ডেলিভারি · সারাদেশে হোম ডেলিভারি</p>
+          <p>Cash on Delivery · Nationwide Home Delivery</p>
         </div>
+        <p className="mt-3 text-center text-xs text-frost-300/60 font-body">
+          A product by{" "}
+          <a
+            href="https://webdevss.tech/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:text-white transition-colors"
+          >
+            WebDev Software Solutions
+          </a>
+        </p>
       </div>
     </footer>
   );

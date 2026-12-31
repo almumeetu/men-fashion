@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import AdminLayoutFrame from "@/components/admin/AdminLayoutFrame";
 
 export const metadata: Metadata = {
   title: "Admin Panel — Men's T-Shirt",
@@ -10,5 +11,5 @@ export default function AdminLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return <>{children}</>;
+  return <AdminLayoutFrame>{children}</AdminLayoutFrame>;
 }

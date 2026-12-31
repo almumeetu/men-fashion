@@ -71,8 +71,8 @@ export const getProductPrices = (
   if (discountPrice > 0) {
     sellingPrice = discountPrice;
     regularPrice = Math.max(retail, unit, discountPrice);
-  } else if (retail > 0 && unit > 0) {
-    sellingPrice = Math.min(retail, unit);
+  } else if (retail > 0) {
+    sellingPrice = retail;
     regularPrice = Math.max(retail, unit);
   } else {
     sellingPrice = retail || unit || 2890;
@@ -190,18 +190,10 @@ export const getProductImage = (
   index: number = 0
 ): string => {
   const colorInfo = getProductColorInfo(product, index);
-  const shouldUseApiMedia =
-    SITE_CONFIG.useApiMedia || !isLegacyDemoProduct(product);
-
-  if (shouldUseApiMedia) {
-    const primaryMedia = product.media?.find(
-      (m) => !m.collection_name || m.collection_name === "images"
-    )?.original_url;
-    const apiImg = primaryMedia || product.thumbnail;
-    if (apiImg) return apiImg;
-  }
-
-  return colorInfo.fallbackImage;
+  const primaryMedia = product.media?.find(
+    (media) => !media.collection_name || media.collection_name === "images"
+  )?.original_url;
+  return primaryMedia || product.thumbnail || colorInfo.fallbackImage;
 };
 
 export const getProductSizes = (product: Product): string[] => {

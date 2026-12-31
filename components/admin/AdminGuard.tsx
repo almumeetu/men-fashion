@@ -21,10 +21,11 @@ export default function AdminGuard({
 
   if (!authorized) {
     return (
-      <div className="min-h-screen bg-gray-100 flex items-center justify-center">
+      <div className="flex min-h-screen items-center justify-center bg-slate-50 px-4">
         <div className="text-center">
-          <div className="w-8 h-8 border-4 border-orange-500 border-t-transparent rounded-full animate-spin mx-auto mb-3" />
-          <p className="text-gray-500 text-sm">Verifying access...</p>
+          <div className="mx-auto mb-3 h-9 w-9 animate-spin rounded-full border-[3px] border-orange-500/20 border-t-orange-500" />
+          <p className="text-sm font-medium text-slate-600">Verifying access</p>
+          <p className="mt-1 text-xs text-slate-400">Opening your workspace…</p>
         </div>
       </div>
     );
