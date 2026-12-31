@@ -14,7 +14,13 @@ export async function POST(request: Request) {
     const supabase = await createSupabaseServerClient();
     const { data, error } = await supabase.auth.signInWithPassword({ email, password });
     if (error || !data.user) {
-      return NextResponse.json({ message: "Email or password is incorrect." }, { status: 401 });
+      return NextResponse.json(
+        {
+          message:
+            "Email or password is incorrect. Check that this email is confirmed in the Supabase project connected to this deployment.",
+        },
+        { status: 401 },
+      );
     }
 
     const adminClient = createSupabaseAdminClient();

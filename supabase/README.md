@@ -19,11 +19,20 @@
    SUPABASE_SERVICE_ROLE_KEY=YOUR_SECRET_SERVICE_ROLE_KEY
    ```
 
-5. Add those same variables to Vercel. Mark `SUPABASE_SERVICE_ROLE_KEY` as a
-   secret and use it only in server-side code. Never use a `NEXT_PUBLIC_` prefix
-   for that key or commit its value.
-6. Restart the dev server or redeploy after changing environment variables.
-7. Sign in at `/admin`, add a matching product category (the landing page currently
+5. In Vercel, open **Project Settings → Environment Variables** and add the
+   same three values to the environment you are deploying (usually Production).
+   Make sure the URL and keys belong to the same Supabase project where you
+   created the admin user. Mark `SUPABASE_SERVICE_ROLE_KEY` as a secret and use
+   it only in server-side code. Never give it a `NEXT_PUBLIC_` prefix or commit
+   its value.
+6. Redeploy after changing Vercel environment variables; they do not update an
+   already-created deployment.
+7. If `/admin` says the email or password is incorrect, confirm the user exists
+   and is confirmed in **Supabase → Authentication → Users** for that same
+   project, then run the `admin_users` SQL from step 3 again with that user's
+   email. If it says the account does not have admin access, the user is not in
+   `public.admin_users`.
+8. Sign in at `/admin`, add a matching product category (the landing page currently
    displays Jacket, Hoodie, and Sweat Shirt categories), then add published products
    with at least one priced variant.
 
