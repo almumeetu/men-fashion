@@ -61,10 +61,15 @@ export default function AdminSidebar() {
     .flatMap((s) => [...s.links, ...(s.children || [])])
     .find((l) => pathname === l.href || pathname.startsWith(`${l.href}/`));
 
-  const handleLogout = () => {
-    sessionStorage.removeItem("admin_auth");
-    setMobileOpen(false);
-    router.push("/admin");
+  const handleLogout = async () => {
+    try {
+      const response = await fetch("/api/auth/logout", { method: "POST" });
+      if (!response.ok) throw new Error("Could not sign out.");
+      setMobileOpen(false);
+      router.replace("/admin");
+    } catch (error) {
+      console.error("Admin logout failed:", error);
+    }
   };
 
   const NavContent = ({ mobile = false }: { mobile?: boolean }) => (

@@ -1,4 +1,4 @@
-import { API_BASE_URL, ORDER_CONFIG, SITE_CONFIG } from "@/config/general.config";
+import { ORDER_CONFIG, SITE_CONFIG } from "@/config/general.config";
 
 export interface StorefrontSettings {
   brandName: string;
@@ -106,17 +106,4 @@ export function normalizeStorefrontSettings(payload: unknown): StorefrontSetting
     result.whatsappLink = `https://wa.me/${result.whatsappPhone.replace(/[^\d]/g, "")}`;
   }
   return result;
-}
-
-export async function fetchStorefrontSettings(): Promise<StorefrontSettings> {
-  if (!API_BASE_URL) return DEFAULT_STOREFRONT_SETTINGS;
-
-  try {
-    const response = await fetch(`${API_BASE_URL}/settings`, { cache: "no-store" });
-    if (!response.ok) return DEFAULT_STOREFRONT_SETTINGS;
-    return normalizeStorefrontSettings(await response.json());
-  } catch (error) {
-    console.error("Failed to fetch storefront settings:", error);
-    return DEFAULT_STOREFRONT_SETTINGS;
-  }
 }

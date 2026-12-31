@@ -7,7 +7,7 @@ import FooterSection from "@/fashion4/sections/FooterSection";
 import WhyDifferentSection from "@/fashion4/sections/WhyDifferentSection";
 import StickyMobileBar from "@/fashion4/sections/StickyMobileBar";
 import { fetchLandingProducts } from "@/lib/fetchProducts";
-import { fetchStorefrontSettings } from "@/lib/storeSettings";
+import { fetchStorefrontSettings } from "@/lib/supabase/settings";
 import { StorefrontSettingsProvider } from "@/components/StorefrontSettingsProvider";
 
 export const dynamic = "force-dynamic";

@@ -11,12 +11,22 @@ export default function AdminGuard({
   const router = useRouter();
 
   useEffect(() => {
-    const auth = sessionStorage.getItem("admin_auth");
-    if (auth === "true") {
-      setAuthorized(true);
-    } else {
-      router.replace("/admin");
-    }
+    let active = true;
+    fetch("/api/auth/session", { cache: "no-store" })
+      .then((response) => {
+        if (!response.ok) throw new Error("Admin session is not valid.");
+        return response.json();
+      })
+      .then(() => {
+        if (active) setAuthorized(true);
+      })
+      .catch(() => {
+        if (active) router.replace("/admin");
+      });
+
+    return () => {
+      active = false;
+    };
   }, [router]);
 
   if (!authorized) {

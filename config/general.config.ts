@@ -1,5 +1,4 @@
-export const API_BASE_URL =
-  process.env.NEXT_PUBLIC_API_BASE_URL?.trim().replace(/\/+$/, "") || "";
+export const API_BASE_URL = "/api";
 
 export const SITE_CONFIG = {
   brandName: process.env.NEXT_PUBLIC_BRAND_NAME || "FROSTLINE",
@@ -17,7 +16,6 @@ export const SITE_CONFIG = {
       `https://wa.me/${this.whatsappPhone.replace(/[^\d]/g, "")}`
     );
   },
-  useApiMedia: process.env.NEXT_PUBLIC_USE_API_MEDIA === "true",
 };
 
 export const ORDER_CONFIG = {

@@ -392,36 +392,7 @@ export default function ProductForm({ mode, productId, initialData }: ProductFor
       let response: Response;
       if (mediaFiles.length > 0) {
         const form = new FormData();
-        form.set("name[en]", payload.name.en);
-        form.set("slug", payload.slug);
-        form.set("status", payload.status);
-        form.set("is_active", String(payload.is_active));
-        form.set("description[en]", payload.description.en);
-        if (payload.brand_id) form.set("brand_id", String(payload.brand_id));
-        if (payload.category_id) form.set("category_id", String(payload.category_id));
-        form.set("uom_id", String(payload.uom_id));
-        form.set("include_stock", String(payload.include_stock));
-        form.set("purchase_order_returnable", String(payload.purchase_order_returnable));
-        if (payload.supplier_id) form.set("supplier_id", String(payload.supplier_id));
-        if (payload.supplier_price !== undefined) form.set("supplier_price", String(payload.supplier_price));
-        if (payload.purchase_date) form.set("purchase_date", payload.purchase_date);
-        payload.alternate_skus.forEach((code, i) => form.set(`alternate_skus[${i}]`, code));
-        payload.tags.forEach((tag, i) => form.set(`tags[${i}]`, String(tag)));
-        productVariants.forEach((v, i) => {
-          form.set(`variants[${i}][sku]`, String(v.sku));
-          form.set(`variants[${i}][is_active]`, String(v.is_active));
-          form.set(`variants[${i}][total_stock_count]`, String(v.total_stock_count));
-          (v.option_values as { name: { en: string }; option_name: { en: string } }[] | undefined)?.forEach((o, oi) => {
-            form.set(`variants[${i}][option_values][${oi}][name][en]`, o.name.en);
-            form.set(`variants[${i}][option_values][${oi}][option_name][en]`, o.option_name.en);
-          });
-          (v.unit_prices as { uom_id: number; unit_price: number; retail_price: number; is_base: boolean }[]).forEach((p, pi) => {
-            form.set(`variants[${i}][unit_prices][${pi}][uom_id]`, String(p.uom_id));
-            form.set(`variants[${i}][unit_prices][${pi}][unit_price]`, String(p.unit_price));
-            form.set(`variants[${i}][unit_prices][${pi}][retail_price]`, String(p.retail_price));
-            form.set(`variants[${i}][unit_prices][${pi}][is_base]`, String(p.is_base));
-          });
-        });
+        form.set("payload", JSON.stringify(payload));
         mediaFiles.forEach((f) => form.append("media[]", f));
         response = await fetch(`${API_BASE_URL}/products`, { method: "POST", body: form });
       } else {
