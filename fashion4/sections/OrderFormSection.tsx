@@ -249,6 +249,14 @@ const OrderFormSection = ({
       return;
     }
 
+    const baseApi = API_BASE_URL;
+    if (!baseApi) {
+      setSubmitError(
+        "অর্ডার সিস্টেমটি এখনো সেটআপ করা হয়নি। অনুগ্রহ করে হেল্পলাইনে যোগাযোগ করুন।"
+      );
+      return;
+    }
+
     setIsSubmitting(true);
 
     try {
@@ -257,8 +265,6 @@ const OrderFormSection = ({
       const lastName = nameParts.slice(1).join(" ") || ".";
       const cleanedPhone = phone.replace(/\s|-/g, "");
       const totalAmount = totalPriceOfCartItems() + shippingCharge;
-
-      const baseApi = process.env.NEXT_PUBLIC_API_BASE_URL || API_BASE_URL;
 
       const sizeBreakdown = selectedProducts
         .map((p, idx) => {

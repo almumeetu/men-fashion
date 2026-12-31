@@ -1,6 +1,5 @@
 export const API_BASE_URL =
-  process.env.NEXT_PUBLIC_API_BASE_URL ||
-  "https://pjfashion.hs-inventory.softzino.xyz/api/v1";
+  process.env.NEXT_PUBLIC_API_BASE_URL?.trim().replace(/\/+$/, "") || "";
 
 export const SITE_CONFIG = {
   brandName: process.env.NEXT_PUBLIC_BRAND_NAME || "FROSTLINE",
@@ -8,10 +7,10 @@ export const SITE_CONFIG = {
   logoSrc:
     process.env.NEXT_PUBLIC_SITE_ICON ||
     "/images/brand/frostline-logo-light.svg",
-  helplinePhone: process.env.NEXT_PUBLIC_HELPLINE_PHONE || "01342117722",
+  helplinePhone: process.env.NEXT_PUBLIC_HELPLINE_PHONE || "01700000000",
   whatsappText: process.env.NEXT_PUBLIC_WHATSAPP_TEXT || "Need Help?",
   whatsappPhone:
-    process.env.NEXT_PUBLIC_WHATSAPP_PHONE || "+8801342 117722",
+    process.env.NEXT_PUBLIC_WHATSAPP_PHONE || "+8801700000000",
   get whatsappLink() {
     return (
       process.env.NEXT_PUBLIC_WHATSAPP_LINK ||

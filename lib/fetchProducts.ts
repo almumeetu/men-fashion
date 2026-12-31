@@ -23,7 +23,11 @@ export async function fetchProductById(
   id?: string | number
 ): Promise<Product> {
   const targetId = id || process.env.NEXT_PUBLIC_PRODUCT_ID || "10";
-  const baseUrl = process.env.NEXT_PUBLIC_API_BASE_URL || API_BASE_URL;
+  const baseUrl = API_BASE_URL;
+
+  if (!baseUrl) {
+    return sampleProducts.find((p) => p.id === Number(targetId)) || sampleProduct;
+  }
 
   try {
     const res = await fetch(`${baseUrl}/products/${targetId}/`, {
@@ -54,7 +58,8 @@ export async function fetchProductById(
 }
 
 async function fetchAllActiveProducts(): Promise<Product[]> {
-  const baseUrl = process.env.NEXT_PUBLIC_API_BASE_URL || API_BASE_URL;
+  const baseUrl = API_BASE_URL;
+  if (!baseUrl) return [];
 
   const response = await fetch(`${baseUrl}/products?per_page=100&page=1`, {
     cache: "no-store",

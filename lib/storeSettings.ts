@@ -109,6 +109,8 @@ export function normalizeStorefrontSettings(payload: unknown): StorefrontSetting
 }
 
 export async function fetchStorefrontSettings(): Promise<StorefrontSettings> {
+  if (!API_BASE_URL) return DEFAULT_STOREFRONT_SETTINGS;
+
   try {
     const response = await fetch(`${API_BASE_URL}/settings`, { cache: "no-store" });
     if (!response.ok) return DEFAULT_STOREFRONT_SETTINGS;

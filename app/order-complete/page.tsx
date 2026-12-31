@@ -118,6 +118,8 @@ function OrderCompleteContent() {
 export default function OrderCompletePage() {
   const [settings, setSettings] = useState<StorefrontSettings>(DEFAULT_STOREFRONT_SETTINGS);
   useEffect(() => {
+    if (!API_BASE_URL) return;
+
     fetch(`${API_BASE_URL}/settings`)
       .then((response) => response.ok ? response.json() : null)
       .then((payload) => { if (payload) setSettings(normalizeStorefrontSettings(payload)); })
