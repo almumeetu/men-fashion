@@ -49,17 +49,17 @@ const WhyDifferentSection = ({ products }: WhyDifferentSectionProps) => {
 
   const fallbackGallery = [
     {
-      src: "/images/jacket/jacket-black.jpg",
+      src: "/images/ingg/lp-img4.png",
       alt: "Obsidian Black Apex Parka",
       label: "অবসিডিয়ান ব্ল্যাক",
     },
     {
-      src: "/images/jacket/jacket-olive.jpg",
+      src: "/images/ingg/lp-img3.png",
       alt: "Alpine Olive Apex Parka",
       label: "অ্যালপাইন অলিভ",
     },
     {
-      src: "/images/jacket/jacket-navy.jpg",
+      src: "/images/ingg/lp-img2.png",
       alt: "Midnight Navy Apex Parka",
       label: "মিডনাইট নেভি",
     },
@@ -68,7 +68,12 @@ const WhyDifferentSection = ({ products }: WhyDifferentSectionProps) => {
   const galleryImages =
     products && products.length > 0
       ? products.slice(0, 3).map((p, idx) => {
-          const info = getProductColorInfo(p, idx);
+          const info = getProductColorInfo(
+            p,
+            idx,
+            settings.brandName,
+            settings.productSeries
+          );
           return {
             src: getProductImage(p, idx),
             alt: info.productTitle,

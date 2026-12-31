@@ -115,7 +115,12 @@ const OrderFormSection = ({
           items: selectedProducts.map((item, idx) => ({
             item_id: item.id,
             item_name:
-              getProductColorInfo(item, idx).productTitle ||
+              getProductColorInfo(
+                item,
+                idx,
+                settings.brandName,
+                settings.productSeries
+              ).productTitle ||
               formatProductTitle(item.name?.en),
             price: getItemUnitPrice(item),
             quantity: item.quantity || 1,
@@ -136,7 +141,12 @@ const OrderFormSection = ({
     if (!prods || prods.length === 0) return;
 
     const initialCart: Product[] = prods.map((prod, idx) => {
-      const colorInfo = getProductColorInfo(prod, idx);
+      const colorInfo = getProductColorInfo(
+        prod,
+        idx,
+        settings.brandName,
+        settings.productSeries
+      );
       const sizes = getProductSizes(prod);
       const defaultSize = prod.selectedSize || sizes[0] || "M";
       const defaultVariant = findVariantBySize(prod, defaultSize);
@@ -253,7 +263,12 @@ const OrderFormSection = ({
       const sizeBreakdown = selectedProducts
         .map((p, idx) => {
           const variant = getItemVariant(p);
-          const colorInfo = getProductColorInfo(p, idx);
+          const colorInfo = getProductColorInfo(
+            p,
+            idx,
+            settings.brandName,
+            settings.productSeries
+          );
           const skuTag = variant?.sku ? `, SKU: ${variant.sku}` : "";
           return `${colorInfo.productTitle} (Color: ${
             p.selectedColor || colorInfo.name
@@ -376,7 +391,12 @@ const OrderFormSection = ({
               items: selectedProducts.map((item, idx) => ({
                 item_id: item.id,
                 item_name:
-                  getProductColorInfo(item, idx).productTitle ||
+                  getProductColorInfo(
+                    item,
+                    idx,
+                    settings.brandName,
+                    settings.productSeries
+                  ).productTitle ||
                   item.name?.en ||
                   "Product",
                 price: getItemUnitPrice(item),
@@ -657,7 +677,12 @@ const OrderFormSection = ({
               <div className="p-5 divide-y divide-ink/10 max-h-64 overflow-y-auto">
                 {selectedItems.length > 0 ? (
                   selectedItems.map((item, idx) => {
-                    const colorInfo = getProductColorInfo(item, idx);
+                    const colorInfo = getProductColorInfo(
+                      item,
+                      idx,
+                      settings.brandName,
+                      settings.productSeries
+                    );
                     return (
                       <div
                         key={`${item.id}-${idx}`}
@@ -674,7 +699,7 @@ const OrderFormSection = ({
                         </div>
                         <div className="flex-1 min-w-0">
                           <p className="font-display font-semibold text-sm text-obsidian-900 truncate">
-                            {colorInfo.bnName} — {settings.productSeries}
+                            {colorInfo.productTitle}
                           </p>
                           <p className="font-body text-xs text-ink-500 mt-0.5">
                             সাইজ:{" "}

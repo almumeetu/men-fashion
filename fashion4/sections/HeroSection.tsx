@@ -15,12 +15,10 @@ import {
 import { Product } from "@/types/ProductType";
 import { SITE_CONFIG } from "@/config/general.config";
 import { useStorefrontSettings } from "@/components/StorefrontSettingsProvider";
-import { isLegacyDemoProduct } from "@/utils/productUtils";
 import {
   getProductColorInfo,
   getProductImage,
   getProductPrices,
-  formatProductTitle,
 } from "@/utils/productUtils";
 
 interface HeroSectionProps {
@@ -30,44 +28,44 @@ interface HeroSectionProps {
 const defaultVariants = [
   {
     id: "10",
-    name: `${SITE_CONFIG.brandName} ${SITE_CONFIG.productSeries} — Classic`,
-    bnName: "ক্লাসিক",
-    shortBnName: "ক্লাসিক",
+    name: `${SITE_CONFIG.brandName} ${SITE_CONFIG.productSeries} — Obsidian Black`,
+    bnName: "অবসিডিয়ান ব্ল্যাক",
+    shortBnName: "Black",
     dotClass: "bg-[#14171C] border-neutral-500",
-    src: "/images/t-shirt/men-tshirt.webp",
-    fallbackSrc: "/images/t-shirt/men-tshirt.webp",
+    src: "/images/ingg/lp-img4.png",
+    fallbackSrc: "/images/ingg/lp-img4.png",
   },
   {
     id: "11",
-    name: `${SITE_CONFIG.brandName} ${SITE_CONFIG.productSeries} — Premium`,
-    bnName: "প্রিমিয়াম",
-    shortBnName: "প্রিমিয়াম",
+    name: `${SITE_CONFIG.brandName} ${SITE_CONFIG.productSeries} — Alpine Olive`,
+    bnName: "আলপাইন অলিভ",
+    shortBnName: "Olive",
     dotClass: "bg-[#3F4A38] border-[#56634D]",
-    src: "/images/t-shirt/ments-tshirt.webp",
-    fallbackSrc: "/images/t-shirt/ments-tshirt.webp",
+    src: "/images/ingg/lp-img3.png",
+    fallbackSrc: "/images/ingg/lp-img3.png",
   },
   {
     id: "12",
-    name: `${SITE_CONFIG.brandName} ${SITE_CONFIG.productSeries} — Pair`,
-    bnName: "পেয়ার",
-    shortBnName: "পেয়ার",
+    name: `${SITE_CONFIG.brandName} ${SITE_CONFIG.productSeries} — Midnight Navy`,
+    bnName: "মিডনাইট নেভি",
+    shortBnName: "Navy",
     dotClass: "bg-[#1B2B44] border-[#334B6E]",
-    src: "/images/t-shirt/pair-dress.webp",
-    fallbackSrc: "/images/t-shirt/pair-dress.webp",
+    src: "/images/ingg/lp-img2.png",
+    fallbackSrc: "/images/ingg/lp-img2.png",
   },
 ];
 
 const HeroSection = ({ products }: HeroSectionProps) => {
   const settings = useStorefrontSettings();
   const titlePart1 =
-    process.env.NEXT_PUBLIC_HERO_TITLE_PART1 || "তীব্র শীতেও";
+    process.env.NEXT_PUBLIC_HERO_TITLE_PART1 || "Built for Deep Winter.";
   const titlePart2 =
-    process.env.NEXT_PUBLIC_HERO_TITLE_PART2 || "আপনার অপ্রতিরোধ্য স্টাইল";
+    process.env.NEXT_PUBLIC_HERO_TITLE_PART2 || "Tailored for Modern Style.";
   const description =
     process.env.NEXT_PUBLIC_HERO_DESCRIPTION ||
-    "উইন্ডপ্রুফ ওয়াটার-রেপেলেন্ট শেল এবং 380 GSM থার্মাল ইনসুলেশনের নিখুঁত সমন্বয়ে তৈরি — প্রচণ্ড ঠান্ডায় উষ্ণতা ও প্রিমিয়াম লুকের অনন্য অভিজ্ঞতা।";
+    "Engineered with a windproof, water-repellent matte shell and 380 GSM thermal insulation for dependable warmth, breathability, and sharp everyday presence.";
   const buttonText =
-    process.env.NEXT_PUBLIC_HERO_BUTTON_TEXT || "অর্ডার করুন";
+    process.env.NEXT_PUBLIC_HERO_BUTTON_TEXT || "Order Now";
   const watermarkText =
     process.env.NEXT_PUBLIC_HERO_WATERMARK || settings.brandName;
   const specs = [
@@ -88,20 +86,25 @@ const HeroSection = ({ products }: HeroSectionProps) => {
     },
   ];
 
-  const logoSrc = settings.logoSrc.endsWith("frostline-logo-light.svg")
-    ? "/images/brand/frostline-logo-dark.svg"
+  const logoSrc = settings.logoSrc.endsWith("frostline-logo-dark.svg")
+    ? "/images/brand/frostline-logo-light.svg"
     : settings.logoSrc;
 
   const variants =
     products && products.length > 0
       ? products.map((prod, idx) => {
-          const colorInfo = getProductColorInfo(prod, idx);
+          const colorInfo = getProductColorInfo(
+            prod,
+            idx,
+            settings.brandName,
+            settings.productSeries
+          );
           const imgSrc = getProductImage(prod, idx);
           return {
             id: prod.id.toString(),
-            name: isLegacyDemoProduct(prod)
-              ? `${settings.brandName} ${settings.productSeries} — ${colorInfo.name}`
-              : colorInfo.productTitle || formatProductTitle(prod.name?.en),
+            name:
+              colorInfo.productTitle ||
+              `${settings.brandName} ${settings.productSeries} — ${colorInfo.name}`,
             bnName: colorInfo.bnName,
             shortBnName: colorInfo.shortBnName,
             dotClass: colorInfo.dotClass,
@@ -181,9 +184,8 @@ const HeroSection = ({ products }: HeroSectionProps) => {
   };
 
   return (
-    <div className="relative overflow-hidden bg-[#f3f0e9] text-obsidian-900">
-      {/* Clean Sticky Header */}
-      <header className="sticky top-0 z-40 border-b border-obsidian-900/[0.08] bg-[#f7f4ee]/90 backdrop-blur-md">
+    <div className="relative overflow-hidden bg-[#090c10] text-white">
+      <header className="sticky top-0 z-40 border-b border-white/[0.08] bg-[#090c10]/95 backdrop-blur-md">
         <div className="container-x h-16 sm:h-[72px] flex items-center justify-between gap-4">
           <Link href="/" className="flex items-center shrink-0">
             <Image
@@ -197,21 +199,21 @@ const HeroSection = ({ products }: HeroSectionProps) => {
             />
           </Link>
 
-          <nav className="hidden md:flex items-center gap-8 text-xs font-body uppercase tracking-[0.12em] text-ink-600">
-            <Link href="#features" className="hover:text-obsidian-900 transition-colors">
+          <nav className="hidden md:flex items-center gap-8 text-xs font-body uppercase tracking-[0.12em] text-frost-300">
+            <Link href="#features" className="hover:text-white transition-colors">
               Features
             </Link>
-            <Link href="#reviews" className="hover:text-obsidian-900 transition-colors">
+            <Link href="#reviews" className="hover:text-white transition-colors">
               Reviews
             </Link>
-            <Link href="#size-chart" className="hover:text-obsidian-900 transition-colors">
+            <Link href="#size-chart" className="hover:text-white transition-colors">
               Size Guide
             </Link>
           </nav>
 
           <Link
             href="#order"
-            className="inline-flex items-center gap-2 rounded-full bg-[#a76b43] hover:bg-[#895535] px-4 sm:px-5 h-9 sm:h-10 text-xs sm:text-sm font-display font-semibold text-white transition-colors shrink-0"
+            className="inline-flex items-center gap-2 rounded-[5px] bg-brand-500 hover:bg-brand-600 px-4 sm:px-5 h-9 sm:h-10 text-xs sm:text-sm font-display font-semibold text-white transition-colors shrink-0"
           >
             <FiShoppingBag className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
             <span>{buttonText}</span>
@@ -219,49 +221,41 @@ const HeroSection = ({ products }: HeroSectionProps) => {
         </div>
       </header>
 
-      {/* Soft editorial texture and warm light */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="absolute inset-0 bg-grid-light opacity-40" />
-        <div className="absolute -top-32 right-0 h-[520px] w-[520px] rounded-full bg-[#c3a687]/15 blur-[140px]" />
+        <div className="absolute inset-0 bg-grid-dark opacity-60" />
+        <div className="absolute -top-32 right-0 h-[520px] w-[520px] rounded-full bg-brand-500/10 blur-[140px]" />
         <div className="absolute inset-x-0 bottom-0 flex items-end justify-center opacity-[0.035] select-none">
-          <span className="font-latin font-bold text-[96px] sm:text-[160px] lg:text-[230px] leading-none tracking-[0.22em] uppercase text-obsidian-900 whitespace-nowrap translate-y-6">
+          <span className="font-latin font-bold text-[96px] sm:text-[160px] lg:text-[230px] leading-none tracking-[0.22em] uppercase text-white whitespace-nowrap translate-y-6">
             {watermarkText}
           </span>
         </div>
       </div>
 
       {/* Hero Split */}
-      <section className="relative z-10 py-5 sm:py-8 lg:py-10">
+      <section className="relative z-10 py-8 sm:py-12 lg:py-16">
         <div className="container-x">
-          <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12 lg:gap-10">
+          <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
             {/* Left Column: Editorial product story */}
-            <div className="order-2 text-center lg:order-1 lg:col-span-5 lg:text-left">
+            <div className="order-2 text-center lg:order-1 lg:col-span-6 lg:text-left">
               <div className="max-w-xl mx-auto lg:mx-0">
-                <div className="mb-4 flex items-center justify-center gap-2.5 lg:justify-start">
-                  <span className="h-px w-7 bg-[#a76b43]" />
-                  <span className="font-latin text-[10px] font-semibold uppercase tracking-[0.22em] text-[#94603d] sm:text-[11px]">
-                    {settings.brandName} · Premium outerwear
-                  </span>
-                </div>
-
-                <h1 className="mb-4 font-display text-[24px] font-semibold leading-[1.28] tracking-[-0.025em] text-obsidian-900 sm:text-[32px] lg:text-[38px]">
-                  <span className="block text-[#a76b43]">{titlePart1}</span>
+                <h1 className="mb-5 font-display text-[30px] font-semibold leading-[1.2] tracking-[-0.025em] text-white sm:text-[38px] lg:text-[46px]">
+                  <span className="block text-brand-300">{titlePart1}</span>
                   <span className="mt-0.5 block">{titlePart2}</span>
                 </h1>
 
-                <p className="mb-5 font-body text-[14px] leading-[1.75] text-ink-600 sm:text-[15px]">
+                <p className="mb-7 max-w-[560px] font-body text-[15px] leading-[1.75] text-frost-300 sm:text-base">
                   {description}
                 </p>
 
                 {/* Three key product details */}
-                <div className="mb-5 grid max-w-lg grid-cols-3 gap-2 mx-auto lg:mx-0">
+                <div className="mb-7 grid max-w-lg grid-cols-3 gap-0 overflow-hidden rounded-[5px] border border-white/15 bg-white/[0.035] mx-auto lg:mx-0">
                   {specs.map(({ Icon, value, label }, idx) => (
-                    <div key={idx} className="rounded-xl border border-[#e4ded3] bg-white/75 px-2 py-3 text-center shadow-[0_4px_16px_rgba(20,23,28,0.035)] sm:px-3">
-                      <Icon className="mx-auto mb-1.5 h-4 w-4 text-[#a76b43]" />
-                      <p className="font-latin text-[11px] font-semibold text-obsidian-900 sm:text-xs">
+                    <div key={idx} className={`px-2 py-3 text-center sm:px-3 ${idx > 0 ? "border-l border-white/10" : ""}`}>
+                      <Icon className="mx-auto mb-1.5 h-4 w-4 text-brand-300" />
+                      <p className="font-latin text-[11px] font-semibold text-white sm:text-xs">
                         {value}
                       </p>
-                      <p className="font-body text-[10px] leading-snug text-ink-500 sm:text-[11px]">
+                      <p className="font-body text-[10px] leading-snug text-frost-300/70 sm:text-[11px]">
                         {label}
                       </p>
                     </div>
@@ -269,19 +263,19 @@ const HeroSection = ({ products }: HeroSectionProps) => {
                 </div>
 
                 {/* Live API Price Display */}
-                <div className="mb-5 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
+                <div className="mb-6 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
                   <div className="flex items-baseline gap-3">
-                    <span className="font-latin text-3xl font-bold tracking-tight text-obsidian-900 sm:text-4xl">
+                    <span className="font-latin text-3xl font-bold tracking-tight text-white sm:text-4xl">
                       ৳{pricing.sellingPrice.toLocaleString("en-US")}
                     </span>
                     {pricing.regularPrice > pricing.sellingPrice && (
-                      <span className="font-latin text-base text-ink-400 line-through sm:text-lg">
+                      <span className="font-latin text-base text-frost-300/60 line-through sm:text-lg">
                         ৳{pricing.regularPrice.toLocaleString("en-US")}
                       </span>
                     )}
                   </div>
                   {discountPct > 0 && (
-                    <span className="inline-flex items-center rounded-full border border-[#c79b78]/50 bg-[#eadbcf] px-3 py-1.5 text-xs font-display font-semibold text-[#895535]">
+                    <span className="inline-flex items-center rounded-[5px] border border-brand-400/30 bg-brand-400/10 px-3 py-1.5 text-xs font-display font-semibold text-brand-300">
                       {discountPct}% ছাড়
                     </span>
                   )}
@@ -289,12 +283,12 @@ const HeroSection = ({ products }: HeroSectionProps) => {
 
                 {/* CTAs */}
                 <div className="flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center lg:justify-start">
-                  <Link href="#order" className="inline-flex h-12 items-center justify-center gap-2.5 rounded-full bg-[#a76b43] px-7 font-display text-sm font-semibold text-white shadow-[0_10px_24px_rgba(167,107,67,0.22)] transition hover:bg-[#895535] sm:px-8">
+                  <Link href="#order" className="inline-flex h-12 items-center justify-center gap-2.5 rounded-[5px] bg-brand-500 px-7 font-display text-sm font-semibold text-white shadow-[0_10px_24px_rgba(200,94,27,0.22)] transition hover:bg-brand-600 sm:px-8">
                     <FiShoppingBag className="w-4 h-4 shrink-0" />
                     <span>{buttonText}</span>
                     <FiArrowRight className="w-4 h-4 shrink-0" />
                   </Link>
-                  <Link href="#size-chart" className="inline-flex h-12 items-center justify-center rounded-full border border-[#cfc8bc] bg-white/50 px-6 font-display text-sm font-semibold text-obsidian-900 transition hover:border-obsidian-900/30 hover:bg-white">
+                  <Link href="#size-chart" className="inline-flex h-12 items-center justify-center rounded-[5px] border border-white/20 bg-white/[0.025] px-6 font-display text-sm font-semibold text-white transition hover:border-white/40 hover:bg-white/[0.06]">
                     <span>সাইজ চার্ট দেখুন</span>
                   </Link>
                 </div>
@@ -303,22 +297,22 @@ const HeroSection = ({ products }: HeroSectionProps) => {
             </div>
 
             {/* Right Column: Premium jacket showcase */}
-            <div className="order-1 flex flex-col items-center lg:order-2 lg:col-span-7">
+            <div className="order-1 flex flex-col items-center lg:order-2 lg:col-span-6">
               <div
-                className="group w-full max-w-sm select-none sm:max-w-[420px]"
+                className="group w-full max-w-sm select-none sm:max-w-[500px] lg:max-w-[470px]"
                 onMouseEnter={() => setIsPaused(true)}
                 onMouseLeave={() => setIsPaused(false)}
                 onTouchStart={handleTouchStart}
                 onTouchEnd={handleTouchEnd}
               >
-                <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[14px] border border-white bg-[#d8d5cf] shadow-[0_20px_50px_rgba(28,31,29,0.15)]">
+                <div className="relative aspect-square w-full overflow-hidden rounded-[5px] border border-white/15 bg-[#171b1f] shadow-[0_24px_60px_rgba(0,0,0,0.38)]">
                   <Image
                     key={selectedVariant?.id}
                     src={imgSrc || selectedVariant?.src}
                     alt={selectedVariant?.name || "Winter Jacket"}
                     fill
-                    sizes="(max-width: 768px) 92vw, 580px"
-                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.025]"
+                    sizes="(max-width: 768px) 92vw, 500px"
+                    className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                     priority
                     onError={() => {
                       if (selectedVariant?.fallbackSrc) {
@@ -330,17 +324,15 @@ const HeroSection = ({ products }: HeroSectionProps) => {
                   <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-obsidian-950/75 via-obsidian-950/20 to-transparent" />
 
                   {/* Active Colorway Tag */}
-                  <div className="absolute left-4 top-4 z-10 inline-flex items-center gap-2 rounded-full border border-white/20 bg-obsidian-950/75 px-3.5 py-2 backdrop-blur-md sm:left-5 sm:top-5">
-                    <span
-                      className={`h-2.5 w-2.5 rounded-full border ${selectedVariant?.dotClass}`}
-                    />
-                    <span className="font-body text-xs text-white font-medium">
-                      {selectedVariant?.bnName}
+                  <div className="absolute left-4 top-4 z-10 inline-flex items-center gap-2 rounded-[5px] border border-white/15 bg-[#090c10]/85 px-3 py-1.5 backdrop-blur-md sm:left-5 sm:top-5">
+                    <span className={`h-2.5 w-2.5 shrink-0 rounded-full border ${selectedVariant?.dotClass}`} />
+                    <span className="font-latin text-[11px] font-semibold text-white tracking-wide">
+                      {selectedVariant?.shortBnName}
                     </span>
                   </div>
 
                   {/* Price Tag from API */}
-                  <div className="absolute right-4 top-4 z-10 inline-flex items-center gap-2 rounded-full bg-white/95 px-3.5 py-2 shadow-lg backdrop-blur-sm sm:right-5 sm:top-5">
+                  <div className="absolute right-4 top-4 z-10 inline-flex items-center gap-2 rounded-[5px] bg-white px-3 py-1.5 shadow-lg backdrop-blur-sm sm:right-5 sm:top-5">
                     {pricing.regularPrice > pricing.sellingPrice && (
                       <span className="text-xs text-ink-400 line-through font-latin">
                         ৳{pricing.regularPrice.toLocaleString("en-US")}
@@ -394,7 +386,7 @@ const HeroSection = ({ products }: HeroSectionProps) => {
                           aria-label={`Go to slide ${dotIdx + 1}`}
                           className={`h-1 rounded-[2px] transition-all duration-300 cursor-pointer ${
                             currentIndex === dotIdx
-                              ? "w-8 bg-[#d1a880]"
+                              ? "w-8 bg-brand-400"
                               : "w-3 bg-white/40 hover:bg-white/75"
                           }`}
                         />
@@ -405,26 +397,28 @@ const HeroSection = ({ products }: HeroSectionProps) => {
 
                 {/* Colorway Selector */}
                 {variants.length > 1 && (
-                  <div className="mt-2.5 grid grid-cols-3 gap-2">
+                  <div className="mt-3 grid grid-cols-3 gap-2">
                     {variants.map((variant, vIdx) => {
                       const isSelected = currentIndex === vIdx;
                       return (
                         <button
                           key={variant.id}
                           type="button"
+                          aria-pressed={isSelected}
+                          aria-label={`Show ${variant.shortBnName} colorway`}
                           onClick={() => handleSelectVariant(vIdx)}
-                          className={`flex items-center gap-2 rounded-xl border p-2 text-left transition-all ${
+                          className={`flex min-h-[56px] min-w-0 items-center gap-2 rounded-[5px] border px-2 py-1.5 text-left transition-all duration-200 ${
                             isSelected
-                              ? "border-[#c9b49c] bg-white shadow-[0_7px_22px_rgba(28,31,29,0.08)]"
-                              : "border-[#e4ded3] bg-white/55 hover:bg-white/90"
+                              ? "border-brand-400/70 bg-white/[0.07]"
+                              : "border-white/10 bg-white/[0.025] hover:border-white/25 hover:bg-white/[0.05]"
                           }`}
                         >
-                          <div className="relative h-9 w-9 shrink-0 overflow-hidden rounded-lg bg-[#ddd8ce]">
+                          <div className="relative h-10 w-8 shrink-0 overflow-hidden rounded-[3px] bg-[#171b1f]">
                             <Image
                               src={variant.src}
                               alt={variant.name}
                               fill
-                              sizes="36px"
+                              sizes="32px"
                               className="object-cover"
                               onError={(e) => {
                                 const target = e.target as HTMLImageElement;
@@ -432,20 +426,21 @@ const HeroSection = ({ products }: HeroSectionProps) => {
                               }}
                             />
                           </div>
-                          <div className="min-w-0">
-                            <span className="flex items-center gap-1.5">
+                          <div className="min-w-0 flex-1">
+                            <span className="mb-1 flex min-w-0 items-center gap-1.5">
+                              <span className={`h-2 w-2 shrink-0 rounded-full border ${variant.dotClass}`} />
                               <span
-                                className={`h-2 w-2 shrink-0 rounded-full border ${variant.dotClass}`}
-                              />
-                              <span
-                                className={`text-[11px] font-display truncate ${
+                                className={`truncate font-display text-[10px] leading-tight sm:text-[11px] ${
                                   isSelected
-                                    ? "font-semibold text-obsidian-900"
-                                    : "font-medium text-ink-500"
+                                    ? "font-semibold text-white"
+                                    : "font-medium text-frost-300"
                                 }`}
                               >
                                 {variant.shortBnName}
                               </span>
+                            </span>
+                            <span className={`block text-[8px] font-latin font-semibold uppercase tracking-[0.1em] ${isSelected ? "text-brand-300" : "text-frost-300/50"}`}>
+                              {isSelected ? "Active" : "Select"}
                             </span>
                           </div>
                         </button>

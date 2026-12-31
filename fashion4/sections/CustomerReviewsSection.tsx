@@ -3,7 +3,7 @@
 import { useRef, useState, useEffect } from "react";
 import Link from "next/link";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Navigation, Autoplay } from "swiper/modules";
+import { Navigation } from "swiper/modules";
 import type { Swiper as SwiperType } from "swiper";
 import "swiper/css";
 import "swiper/css/navigation";
@@ -44,7 +44,7 @@ const rawReviews: ReviewItem[] = [
     rating: 5,
     date: "১২ ডিসেম্বর ২০২৬",
     quote:
-      "সকালে বাইক চালানোর সময় বাতাস একদমই ঢোকে না। জিপার আর স্টর্ম কাফের ফিনিশিং দেখে মনে হয়েছে ইন্টারন্যাশনাল ব্র্যান্ডের জ্যাকেট।",
+      "সকালে বাইক চালানোর সময় বাতাস একদমই ঢোকে না। জিপার আর স্টর্ম কাফের ফিনিশিং দেখে আন্তর্জাতিক ব্র্যান্ডের জ্যাকেট মনে হয়।",
   },
   {
     id: 2,
@@ -96,7 +96,7 @@ const rawReviews: ReviewItem[] = [
     rating: 5,
     date: "২২ নভেম্বর ২০২৬",
     quote:
-      "রাজশাহীর তীব্র শীতের জন্য নিয়েছিলাম। সেলাইয়ের মান আর ইনার চেস্ট পকেটটা খুবই কাজের। প্রাইস অনুযায়ী কোয়ালিটি সেরা।",
+      "রাজশাহীর তীব্র শীতের জন্য নিয়েছিলাম। সেলাইয়ের মান ভালো, আর ইনার চেস্ট পকেটটা খুব কাজে লাগে। দামের তুলনায় কোয়ালিটি দারুণ।",
   },
   {
     id: 6,
@@ -109,7 +109,7 @@ const rawReviews: ReviewItem[] = [
     rating: 5,
     date: "১৮ নভেম্বর ২০২৬",
     quote:
-      "নিজের জন্য ব্ল্যাক আর ভাইয়ের জন্য নেভি কালার অর্ডার করেছিলাম। ২ দিনের ভেতরে ডেলিভারি পেয়েছি, প্যাকেজিংও খুব পরিচ্ছন্ন ছিল।",
+      "নিজের জন্য ব্ল্যাক আর ভাইয়ের জন্য নেভি অর্ডার করেছিলাম। দুই দিনের মধ্যে ডেলিভারি পেয়েছি; প্যাকেজিংও খুব পরিচ্ছন্ন ছিল।",
   },
 ];
 
@@ -122,20 +122,27 @@ const CustomerReviewsSection = () => {
 
   const title =
     process.env.NEXT_PUBLIC_TESTIMONIALS_TITLE ||
-    "আমাদের কাস্টমারদের বাস্তব অভিজ্ঞতা";
+    "Verified Customer Reviews";
   const subtitle =
     process.env.NEXT_PUBLIC_TESTIMONIALS_SUBTITLE ||
-    "সারাদেশের শত শত কাস্টমারের বাস্তব মতামত ও রেটিং";
+    "Real feedback and sizing notes from customers across Bangladesh.";
   const ratingScore = process.env.NEXT_PUBLIC_RATING_SCORE || "4.9";
   const ratingCountLabel =
-    process.env.NEXT_PUBLIC_RATING_COUNT_LABEL || "১,২০০+ সন্তুষ্ট ক্রেতা";
+    process.env.NEXT_PUBLIC_RATING_COUNT_LABEL || "1,200+ Happy Buyers";
   const whatsappText = settings.whatsappText;
   const whatsappPhone = settings.whatsappPhone;
   const whatsappLink = settings.whatsappLink;
   const buttonText =
     process.env.NEXT_PUBLIC_REVIEWS_BUTTON_TEXT || "অর্ডার করুন";
 
-  const reviews = [...rawReviews, ...rawReviews];
+  const reviews = [
+    rawReviews[4],
+    rawReviews[5],
+    rawReviews[0],
+    rawReviews[1],
+    rawReviews[2],
+    rawReviews[3],
+  ];
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -158,17 +165,17 @@ const CustomerReviewsSection = () => {
   return (
     <section
       id="reviews"
-      className="section-y bg-white border-b border-frost-200"
+      className="section-y bg-frost-50 border-y border-frost-200"
     >
       <div className="container-x">
         {/* Header with Rating Block */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 sm:mb-12">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8 sm:mb-10">
           <div>
             <h2 className="section-heading">{title}</h2>
             <p className="section-subtitle mt-2">{subtitle}</p>
           </div>
 
-          <div className="inline-flex items-center gap-4 self-start md:self-auto rounded-[5px] border border-ink/15 bg-frost-50 px-5 py-3.5">
+          <div className="inline-flex items-center gap-4 self-start md:self-auto rounded-[5px] border border-ink/10 bg-white px-5 py-3.5 shadow-card">
             <div>
               <div className="font-latin text-2xl sm:text-3xl font-bold text-obsidian-900 leading-none">
                 {ratingScore}
@@ -189,7 +196,7 @@ const CustomerReviewsSection = () => {
         </div>
 
         {/* Swiper Carousel */}
-        <div className="relative group mb-10">
+        <div className="relative group mb-8 sm:mb-10">
           <button
             ref={prevRef}
             onClick={() => swiperRef.current?.slidePrev()}
@@ -211,17 +218,12 @@ const CustomerReviewsSection = () => {
           </button>
 
           <Swiper
-            modules={[Navigation, Autoplay]}
+            modules={[Navigation]}
             spaceBetween={16}
             slidesPerView={1}
             centeredSlides={false}
             loop={true}
             speed={750}
-            autoplay={{
-              delay: 3800,
-              disableOnInteraction: false,
-              pauseOnMouseEnter: true,
-            }}
             navigation={{
               prevEl: prevRef.current,
               nextEl: nextRef.current,
@@ -241,7 +243,7 @@ const CustomerReviewsSection = () => {
                 <button
                   type="button"
                   onClick={() => setSelectedReview(review)}
-                  className="w-full h-full text-left flex flex-col justify-between rounded-[5px] border border-ink/10 bg-frost-50/70 hover:bg-white p-6 hover:border-obsidian-900 hover:shadow-card transition-all duration-200 cursor-pointer"
+                  className="w-full h-full min-h-[310px] text-left flex flex-col justify-between rounded-[5px] border border-ink/10 bg-white p-5 sm:p-6 hover:border-brand-400/60 hover:shadow-card transition-all duration-200 cursor-pointer"
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2 mb-4">

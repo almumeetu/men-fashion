@@ -5,6 +5,7 @@ import Image from "next/image";
 import { FiCheck, FiMinus, FiPlus } from "react-icons/fi";
 import { Product, Variant } from "@/types/ProductType";
 import { useStore } from "@/context/StoreContent";
+import { useStorefrontSettings } from "@/components/StorefrontSettingsProvider";
 import {
   findVariantBySize,
   formatProductTitle,
@@ -25,7 +26,13 @@ export default function CartItemProduct({
   selectTheProductForOrder: (product: Product, productIndex: number) => void;
 }) {
   const { cartItems, setCartItems } = useStore();
-  const colorInfo = getProductColorInfo(product, productIndex);
+  const settings = useStorefrontSettings();
+  const colorInfo = getProductColorInfo(
+    product,
+    productIndex,
+    settings.brandName,
+    settings.productSeries
+  );
   const sizes = getProductSizes(product);
 
   const [selectedSize, setSelectedSize] = useState<string>(
