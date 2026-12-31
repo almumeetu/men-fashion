@@ -32,84 +32,87 @@ interface ReviewItem {
   quote: string;
 }
 
+const englishText = (value: string, fallback: string) =>
+  value && !/[\u0980-\u09FF]/.test(value) ? value : fallback;
+
 const rawReviews: ReviewItem[] = [
   {
     id: 1,
-    name: "তানভীর আহমেদ",
-    city: "উত্তরা, ঢাকা",
-    color: "অবসিডিয়ান ব্ল্যাক",
+    name: "Tanvir Ahmed",
+    city: "Uttara, Dhaka",
+    color: "Obsidian Black",
     dotClass: "bg-[#14171C] border-neutral-500",
     size: "L",
-    fit: "একদম পারফেক্ট ফিট",
+    fit: "Perfect fit",
     rating: 5,
-    date: "১২ ডিসেম্বর ২০২৬",
+    date: "December 12, 2026",
     quote:
-      "সকালে বাইক চালানোর সময় বাতাস একদমই ঢোকে না। জিপার আর স্টর্ম কাফের ফিনিশিং দেখে আন্তর্জাতিক ব্র্যান্ডের জ্যাকেট মনে হয়।",
+      "I ride my bike in the morning and the wind does not get through at all. The zipper and storm-cuff finish feel like what you would expect from an international brand.",
   },
   {
     id: 2,
-    name: "মাহমুদুল হাসান",
-    city: "আগ্রাবাদ, চট্টগ্রাম",
-    color: "অ্যালপাইন অলিভ",
+    name: "Mahmudul Hasan",
+    city: "Agrabad, Chattogram",
+    color: "Alpine Olive",
     dotClass: "bg-[#3F4A38] border-[#56634D]",
     size: "XL",
-    fit: "কমফোর্টেবল ফিট",
+    fit: "Comfortable fit",
     rating: 5,
-    date: "৮ ডিসেম্বর ২০২৬",
+    date: "December 8, 2026",
     quote:
-      "অলিভ কালারটা ছবিতে যেমন দেখেছি বাস্তবে তারচেয়েও বেশি প্রিমিয়াম। ভেতরের পোলার ফ্লিস লাইনিংটা খুব নরম আর ওজনও একদমই ভারী না।",
+      "The olive color looks even more premium in person than it did in the photos. The polar-fleece lining is very soft, and the jacket does not feel heavy.",
   },
   {
     id: 3,
-    name: "সাকিব আল ইসলাম",
-    city: "জিন্দাবাজার, সিলেট",
-    color: "মিডনাইট নেভি",
+    name: "Sakib Al Islam",
+    city: "Zindabazar, Sylhet",
+    color: "Midnight Navy",
     dotClass: "bg-[#1B2B44] border-[#334B6E]",
     size: "M",
-    fit: "পারফেক্ট ফিট",
+    fit: "Perfect fit",
     rating: 5,
-    date: "৩ ডিসেম্বর ২০২৬",
+    date: "December 3, 2026",
     quote:
-      "সিলেটের কুয়াশা ও হালকা বৃষ্টিতে পরেছি — বাইরে পানি একদমই আটকায় না। ৩৮০ জিএসএম ইনসুলেশনের কারণে ভেতরে দারুণ উষ্ণতা থাকে।",
+      "I wore it in Sylhet's fog and light rain—the shell kept water out, and the 380 GSM insulation kept me warm.",
   },
   {
     id: 4,
-    name: "রাফিউজ্জামান চৌধুরী",
-    city: "ধানমন্ডি, ঢাকা",
-    color: "অবসিডিয়ান ব্ল্যাক",
+    name: "Rafiuzzaman Chowdhury",
+    city: "Dhanmondi, Dhaka",
+    color: "Obsidian Black",
     dotClass: "bg-[#14171C] border-neutral-500",
     size: "L",
-    fit: "স্মার্ট টেইলর্ড ফিট",
+    fit: "Smart tailored fit",
     rating: 5,
-    date: "২৮ নভেম্বর ২০২৬",
+    date: "November 28, 2026",
     quote:
-      "অফিস ও ক্যাজুয়াল দুই জায়গাতেই পরা যায়। হুডটা খুলে নিলে ক্লিন মিনিমাল লুক দেয়। ক্যাশ অন ডেলিভারিতে চেক করে নিয়েছি, পুরোপুরি সন্তুষ্ট।",
+      "It works well for both the office and casual wear. Removing the hood gives it a clean, minimalist look. I checked it on delivery and am completely satisfied.",
   },
   {
     id: 5,
-    name: "ইমরান হোসেন",
-    city: "সাহেববাজার, রাজশাহী",
-    color: "অ্যালপাইন অলিভ",
+    name: "Imran Hossain",
+    city: "Shaheb Bazar, Rajshahi",
+    color: "Alpine Olive",
     dotClass: "bg-[#3F4A38] border-[#56634D]",
     size: "XXL",
-    fit: "একদম ঠিকঠাক সাইজ",
+    fit: "True to size",
     rating: 5,
-    date: "২২ নভেম্বর ২০২৬",
+    date: "November 22, 2026",
     quote:
-      "রাজশাহীর তীব্র শীতের জন্য নিয়েছিলাম। সেলাইয়ের মান ভালো, আর ইনার চেস্ট পকেটটা খুব কাজে লাগে। দামের তুলনায় কোয়ালিটি দারুণ।",
+      "I bought it for Rajshahi's cold winter. The stitching is high quality, and the inner chest pocket is very useful. The quality is excellent for the price.",
   },
   {
     id: 6,
-    name: "ফারহান করিম",
-    city: "বনানী, ঢাকা",
-    color: "মিডনাইট নেভি",
+    name: "Farhan Karim",
+    city: "Banani, Dhaka",
+    color: "Midnight Navy",
     dotClass: "bg-[#1B2B44] border-[#334B6E]",
     size: "L",
-    fit: "পারফেক্ট ফিট",
+    fit: "Perfect fit",
     rating: 5,
-    date: "১৮ নভেম্বর ২০২৬",
+    date: "November 18, 2026",
     quote:
-      "নিজের জন্য ব্ল্যাক আর ভাইয়ের জন্য নেভি অর্ডার করেছিলাম। দুই দিনের মধ্যে ডেলিভারি পেয়েছি; প্যাকেজিংও খুব পরিচ্ছন্ন ছিল।",
+      "I ordered black for myself and navy for my brother. Both arrived within two days, and the packaging was very neat.",
   },
 ];
 
@@ -120,20 +123,28 @@ const CustomerReviewsSection = () => {
   const nextRef = useRef<HTMLButtonElement>(null);
   const [selectedReview, setSelectedReview] = useState<ReviewItem | null>(null);
 
-  const title =
+  const title = englishText(
     process.env.NEXT_PUBLIC_TESTIMONIALS_TITLE ||
-    "Verified Customer Reviews";
-  const subtitle =
+      "Verified Customer Reviews",
+    "Verified Customer Reviews"
+  );
+  const subtitle = englishText(
     process.env.NEXT_PUBLIC_TESTIMONIALS_SUBTITLE ||
-    "Real feedback and sizing notes from customers across Bangladesh.";
+      "Real feedback and sizing notes from customers across Bangladesh.",
+    "Real feedback and sizing notes from customers across Bangladesh."
+  );
   const ratingScore = process.env.NEXT_PUBLIC_RATING_SCORE || "4.9";
-  const ratingCountLabel =
-    process.env.NEXT_PUBLIC_RATING_COUNT_LABEL || "1,200+ Happy Buyers";
-  const whatsappText = settings.whatsappText;
+  const ratingCountLabel = englishText(
+    process.env.NEXT_PUBLIC_RATING_COUNT_LABEL || "1,200+ Happy Buyers",
+    "1,200+ Happy Buyers"
+  );
+  const whatsappText = englishText(settings.whatsappText, "Need help?");
   const whatsappPhone = settings.whatsappPhone;
   const whatsappLink = settings.whatsappLink;
-  const buttonText =
-    process.env.NEXT_PUBLIC_REVIEWS_BUTTON_TEXT || "অর্ডার করুন";
+  const buttonText = englishText(
+    process.env.NEXT_PUBLIC_REVIEWS_BUTTON_TEXT || "Order now",
+    "Order now"
+  );
 
   const reviews = [
     rawReviews[4],
@@ -188,9 +199,9 @@ const CustomerReviewsSection = () => {
               </div>
             </div>
             <div className="h-9 w-px bg-frost-300" />
-            <div className="text-xs sm:text-sm font-body text-ink-600">
+            <div className="text-xs font-medium sm:text-sm font-body text-ink-600">
               <p className="font-semibold text-obsidian-900">{ratingCountLabel}</p>
-              <p>১০০% ভেরিফাইড অর্ডার</p>
+              <p>100% Verified Orders</p>
             </div>
           </div>
         </div>
@@ -255,7 +266,7 @@ const CustomerReviewsSection = () => {
                           />
                         ))}
                       </div>
-                      <span className="text-[11px] font-body text-ink-400">
+                      <span className="text-[11px] font-medium font-body text-ink-400">
                         {review.date}
                       </span>
                     </div>
@@ -266,7 +277,7 @@ const CustomerReviewsSection = () => {
                   </div>
 
                   <div className="pt-4 border-t border-ink/10 space-y-3">
-                    <div className="flex flex-wrap items-center gap-2 text-xs font-body">
+                    <div className="flex flex-wrap items-center gap-2 text-xs font-medium font-body">
                       <span className="inline-flex items-center gap-1.5 rounded-[5px] border border-ink/10 bg-white px-2.5 py-0.5 text-ink-700">
                         <span
                           className={`w-2 h-2 rounded-[2px] border ${review.dotClass}`}
@@ -286,14 +297,14 @@ const CustomerReviewsSection = () => {
                         <p className="font-display font-semibold text-sm sm:text-base text-obsidian-900">
                           {review.name}
                         </p>
-                        <p className="flex items-center gap-1 text-xs text-ink-500 font-body">
+                        <p className="flex items-center gap-1 text-xs font-medium text-ink-500 font-body">
                           <FiMapPin className="w-3 h-3 shrink-0" />
                           <span>{review.city}</span>
                         </p>
                       </div>
                       <span className="inline-flex items-center gap-1 rounded-[5px] text-[11px] font-medium text-emerald-800 bg-emerald-50 border border-emerald-700/20 px-2.5 py-1">
                         <FiCheckCircle className="w-3 h-3" />
-                        ভেরিফাইড
+                        Verified
                       </span>
                     </div>
                   </div>
@@ -312,7 +323,7 @@ const CustomerReviewsSection = () => {
             className="btn btn-whatsapp w-full sm:w-auto px-6"
           >
             <FaWhatsapp className="w-5 h-5 shrink-0 text-[#16A34A]" />
-            <span className="text-sm font-normal">{whatsappText}:</span>
+            <span className="text-sm font-medium">{whatsappText}:</span>
             <span className="font-latin font-bold text-sm sm:text-base tracking-wide">
               {whatsappPhone}
             </span>
@@ -356,7 +367,7 @@ const CustomerReviewsSection = () => {
               “{selectedReview.quote}”
             </p>
 
-            <div className="flex flex-wrap items-center gap-2 text-xs font-body mb-5">
+            <div className="flex flex-wrap items-center gap-2 text-xs font-medium font-body mb-5">
               <span className="inline-flex items-center gap-1.5 rounded-[5px] border border-ink/15 bg-frost-50 px-3 py-1 text-ink-700">
                 <span
                   className={`w-2.5 h-2.5 rounded-[2px] border ${selectedReview.dotClass}`}
@@ -376,13 +387,13 @@ const CustomerReviewsSection = () => {
                 <p className="font-display font-semibold text-base text-obsidian-900">
                   {selectedReview.name}
                 </p>
-                <p className="text-xs text-ink-500 font-body">
+                <p className="text-xs font-medium text-ink-500 font-body">
                   {selectedReview.city} · {selectedReview.date}
                 </p>
               </div>
               <span className="inline-flex items-center gap-1.5 rounded-[5px] text-xs font-medium text-emerald-800 bg-emerald-50 border border-emerald-700/20 px-3 py-1">
                 <FiCheckCircle className="w-3.5 h-3.5" />
-                ভেরিফাইড ক্রেতা
+                Verified buyer
               </span>
             </div>
           </div>

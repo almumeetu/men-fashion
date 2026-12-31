@@ -13,6 +13,8 @@ function OrderCompleteContent() {
   const searchParams = useSearchParams();
   const orderNumber = searchParams.get("orderNumber");
   const message = searchParams.get("message");
+  const englishMessage =
+    message && !/[\u0980-\u09FF]/.test(message) ? message : null;
   const settings = useStorefrontSettings();
   const phone = settings.helplinePhone;
   const logoSrc = settings.logoSrc;
@@ -31,23 +33,23 @@ function OrderCompleteContent() {
         />
       </Link>
 
-      <div className="relative z-10 rounded-[5px] bg-white p-6 sm:p-9 lg:p-11 shadow-2xl max-w-2xl w-full text-center border border-ink/15">
-        <div className="w-16 h-16 rounded-[5px] bg-emerald-700 flex items-center justify-center mx-auto mb-6">
+      <div className="relative z-10 w-full max-w-2xl rounded-2xl border border-ink/15 bg-white p-6 text-center shadow-2xl sm:p-9 lg:p-11">
+        <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-emerald-700">
           <FiCheck className="text-white text-3xl stroke-[2.5]" />
         </div>
 
         <h1 className="text-2xl sm:text-3xl lg:text-4xl font-display font-semibold text-obsidian-900 mb-3 leading-[1.35]">
-          অর্ডার সফলভাবে গ্রহণ করা হয়েছে!
+          Your order is confirmed!
         </h1>
 
         <p className="font-body text-base sm:text-lg text-ink-600 mb-6 leading-[1.75]">
-          {brandName} থেকে অর্ডার করার জন্য ধন্যবাদ। আমাদের প্রতিনিধি খুব শীঘ্রই আপনার নাম্বারে কল করে অর্ডারটি কনফার্ম করবেন।
+          Thank you for ordering from {brandName}. Our team will call you shortly to confirm the details.
         </p>
 
         {orderNumber && (
           <div className="rounded-[5px] bg-obsidian-900 text-white p-5 mb-6 border border-obsidian-700">
-            <p className="text-xs sm:text-sm font-body text-frost-300 mb-1">
-              অর্ডার ট্র্যাকিং নাম্বার
+            <p className="text-xs font-medium sm:text-sm font-body text-frost-300 mb-1">
+              Order reference
             </p>
             <p className="text-2xl sm:text-3xl font-latin font-bold text-brand-300 tracking-wider">
               #{orderNumber}
@@ -55,23 +57,23 @@ function OrderCompleteContent() {
           </div>
         )}
 
-        {message && (
+        {englishMessage && (
           <div className="rounded-[5px] bg-sky-50 p-4 mb-6 border border-sky-700/20">
-            <p className="text-sky-900 font-body text-sm">{message}</p>
+            <p className="text-sm font-medium text-sky-900 font-body">{englishMessage}</p>
           </div>
         )}
 
         <div className="rounded-[5px] bg-frost-50 p-5 sm:p-6 mb-6 text-left border border-ink/10">
           <h3 className="font-display font-semibold text-base sm:text-lg text-obsidian-900 mb-3.5">
-            পরবর্তী ধাপসমূহ:
+            What happens next
           </h3>
-          <ul className="space-y-3 font-body text-sm sm:text-base text-ink-700">
+          <ul className="space-y-3 text-sm font-medium font-body text-ink-700 sm:text-base">
             <li className="flex items-start gap-2.5">
               <span className="w-5 h-5 rounded-[5px] bg-brand-500 text-white flex items-center justify-center text-xs shrink-0 mt-0.5">
                 <FiCheck className="w-3 h-3 stroke-[3]" />
               </span>
               <span>
-                আমাদের প্রতিনিধি দ্রুত কল করে জ্যাকেটের কালার, সাইজ ও ডেলিভারি ঠিকানা কনফার্ম করবেন
+                Our team will call to confirm your product, size, and delivery address.
               </span>
             </li>
             <li className="flex items-start gap-2.5">
@@ -79,7 +81,7 @@ function OrderCompleteContent() {
                 <FiCheck className="w-3 h-3 stroke-[3]" />
               </span>
               <span>
-                কনফার্ম করার পর ২-৩ কার্যদিবসের মধ্যে আপনার ঠিকানায় ডেলিভারি পৌঁছে যাবে
+                Once confirmed, your order should arrive within 2–3 business days.
               </span>
             </li>
             <li className="flex items-start gap-2.5">
@@ -87,7 +89,7 @@ function OrderCompleteContent() {
                 <FiCheck className="w-3 h-3 stroke-[3]" />
               </span>
               <span>
-                সম্পূর্ণ ক্যাশ অন ডেলিভারি — জ্যাকেট হাতে পেয়ে কোয়ালিটি চেক করে মূল্য পরিশোধ করুন
+                Pay on delivery after receiving and checking your order.
               </span>
             </li>
           </ul>
@@ -95,8 +97,8 @@ function OrderCompleteContent() {
 
         <div className="rounded-[5px] bg-frost-50 p-4 mb-6 border border-ink/10 flex items-center justify-center gap-2.5 font-body">
           <FiPhone className="text-brand-500 text-lg shrink-0" />
-          <p className="text-sm sm:text-base text-ink-700">
-            যেকোনো সহায়তায় কল করুন:{" "}
+          <p className="text-sm font-medium text-ink-700 sm:text-base">
+            Need help? Call us:{" "}
             <a
               href={`tel:${phone}`}
               className="font-latin font-bold text-obsidian-900 hover:underline"
@@ -108,7 +110,7 @@ function OrderCompleteContent() {
 
         <Link href="/" className="btn btn-primary w-full">
           <FiHome className="text-lg" />
-          <span>হোমে ফিরে যান</span>
+          <span>Continue shopping</span>
         </Link>
       </div>
     </div>
@@ -129,7 +131,7 @@ export default function OrderCompletePage() {
     <Suspense
       fallback={
         <div className="min-h-screen bg-obsidian-900 flex items-center justify-center font-body text-frost-300">
-          লোড হচ্ছে...
+          Loading your order...
         </div>
       }
     >

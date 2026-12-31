@@ -135,7 +135,7 @@ export default function CartItemProduct({
 
   return (
     <div
-      className={`rounded-[5px] border transition-all cursor-pointer overflow-hidden ${
+      className={`overflow-hidden rounded-xl border transition-all cursor-pointer ${
         isSelected
           ? "border-obsidian-900 shadow-card ring-1 ring-obsidian-900 bg-white"
           : "border-ink/15 hover:border-ink/35 bg-white/85 opacity-85 hover:opacity-100"
@@ -161,7 +161,7 @@ export default function CartItemProduct({
         </div>
 
         {/* Jacket Thumbnail (5px radius) */}
-        <div className="shrink-0 relative w-[72px] h-[88px] sm:w-20 sm:h-24 rounded-[5px] overflow-hidden bg-obsidian-800 border border-ink/10">
+        <div className="relative h-[88px] w-[72px] shrink-0 overflow-hidden rounded-lg border border-ink/10 bg-obsidian-800 sm:h-24 sm:w-20">
           <Image
             src={imgSrc}
             alt={displayTitle}
@@ -183,44 +183,44 @@ export default function CartItemProduct({
               <h4 className="text-obsidian-900 text-sm sm:text-base font-display font-semibold leading-snug">
                 {displayTitle}
               </h4>
-              <p className="text-xs text-ink-500 font-body mt-0.5">
+              <p className="text-xs font-medium text-ink-500 font-body mt-0.5">
                 {colorInfo.bnTitle}
               </p>
             </div>
 
             <div className="flex items-baseline gap-2 shrink-0">
               {pricing.regularPrice > pricing.sellingPrice && (
-                <span className="text-ink-400 text-xs sm:text-sm line-through font-latin">
-                  ৳{pricing.regularPrice.toLocaleString("en-US")}
+                <span className="text-ink-400 text-xs font-medium line-through font-latin sm:text-sm">
+                  BDT {pricing.regularPrice.toLocaleString("en-US")}
                 </span>
               )}
               <span className="text-obsidian-900 text-base sm:text-lg font-latin font-bold">
-                ৳{pricing.sellingPrice.toLocaleString("en-US")}
+                BDT {pricing.sellingPrice.toLocaleString("en-US")}
               </span>
             </div>
           </div>
 
           <div className="flex flex-col gap-2.5 mt-2">
             <div className="flex items-center gap-2 flex-wrap">
-              <span className="font-body text-xs sm:text-sm text-ink-500">
-                কালার:
+              <span className="font-body text-xs font-medium text-ink-500 sm:text-sm">
+                Color:
               </span>
-              <span className="inline-flex items-center gap-1.5 rounded-[5px] border border-ink/15 bg-frost-50 px-2.5 py-0.5 text-xs text-obsidian-900 font-medium">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-ink/15 bg-frost-50 px-2.5 py-0.5 text-xs text-obsidian-900 font-medium">
                 <span
                   className={`w-2.5 h-2.5 rounded-[2px] border ${colorInfo.dotClass}`}
                 />
                 <span>{colorInfo.bnName}</span>
               </span>
               {!inStock && (
-                <span className="rounded-[5px] bg-red-50 border border-red-200 px-2 py-0.5 text-[11px] font-body text-red-700">
-                  স্টক শেষ
+                <span className="rounded-full bg-red-50 border border-red-200 px-2 py-0.5 text-[11px] font-medium font-body text-red-700">
+                  Out of stock
                 </span>
               )}
             </div>
 
             <div className="flex items-center gap-2 flex-wrap">
-              <span className="font-body text-xs sm:text-sm text-ink-500">
-                সাইজ:
+              <span className="font-body text-xs font-medium text-ink-500 sm:text-sm">
+                Size:
               </span>
               <div className="flex items-center gap-1.5 flex-wrap">
                 {sizes.map((sz) => {
@@ -275,10 +275,10 @@ export default function CartItemProduct({
               </button>
             </div>
 
-            <div className="text-xs sm:text-sm font-body text-ink-600">
-              সাবটোটাল:{" "}
+            <div className="text-xs font-medium sm:text-sm font-body text-ink-600">
+              Subtotal:{" "}
               <span className="font-latin font-bold text-base sm:text-lg text-obsidian-900">
-                ৳{subtotal.toLocaleString("en-US")}
+                BDT {subtotal.toLocaleString("en-US")}
               </span>
             </div>
           </div>

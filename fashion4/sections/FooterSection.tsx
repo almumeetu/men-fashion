@@ -109,7 +109,7 @@ const FooterSection = () => {
             href="https://webdevss.tech/"
             target="_blank"
             rel="noopener noreferrer"
-            className="hover:text-white transition-colors"
+            className="text-brand-300/80 hover:text-white transition-colors"
           >
             WebDev Software Solutions
           </a>

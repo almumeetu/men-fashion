@@ -35,6 +35,9 @@ interface OrderFormSectionProps {
   apiProducts?: Product | Product[];
 }
 
+const englishCopy = (value: string, fallback: string) =>
+  value.trim() && !/[\u0980-\u09FF]/.test(value) ? value : fallback;
+
 const OrderFormSection = ({
   products: initialProducts,
   apiProducts,
@@ -55,25 +58,28 @@ const OrderFormSection = ({
   const phoneInputRef = useRef<HTMLInputElement>(null);
   const addressInputRef = useRef<HTMLInputElement>(null);
 
-  const orderTitle = settings.orderTitle;
-  const orderSubtitle = settings.orderSubtitle;
-  const buttonText = settings.orderButtonText;
+  const orderTitle = englishCopy(settings.orderTitle, "Complete Your Order");
+  const orderSubtitle = englishCopy(
+    settings.orderSubtitle,
+    "Choose your style, enter your delivery details, and pay only when your order arrives."
+  );
+  const buttonText = englishCopy(settings.orderButtonText, "Place My Order");
 
   const [shippingMethod, setShippingMethod] = useState("inside_dhaka");
   const shippingOptions: ShippingOption[] = [
     {
       id: "inside_dhaka",
-      label: settings.dhakaCityLabel,
+      label: englishCopy(settings.dhakaCityLabel, "Inside Dhaka"),
       price: settings.dhakaCityPrice,
     },
     {
       id: "outskirts_dhaka",
-      label: settings.dhakaSuburbsLabel,
+      label: englishCopy(settings.dhakaSuburbsLabel, "Dhaka Suburbs"),
       price: settings.dhakaSuburbsPrice,
     },
     {
       id: "outside_dhaka",
-      label: settings.outsideDhakaLabel,
+      label: englishCopy(settings.outsideDhakaLabel, "Outside Dhaka"),
       price: settings.outsideDhakaPrice,
     },
   ];
@@ -199,19 +205,19 @@ const OrderFormSection = ({
     const newErrors: FormErrors = {};
 
     if (!name.trim()) {
-      newErrors.name = "আপনার পুরো নামটি লিখুন";
+      newErrors.name = "Please enter your full name.";
     }
 
     const normalized = phone.replace(/\s|-/g, "");
     const bdPattern = /^(\+?8801[3-9]\d{8}|01[3-9]\d{8})$/;
     if (!bdPattern.test(normalized)) {
       newErrors.phone =
-        "সঠিক ১১ ডিজিটের মোবাইল নাম্বার দিন (যেমন: 017XXXXXXXX)";
+        "Enter a valid Bangladesh mobile number (e.g. 017XXXXXXXX).";
     }
 
     if (address.trim().length < 5) {
       newErrors.address =
-        "সম্পূর্ণ ডেলিভারি ঠিকানা লিখুন (বাসা নং, রোড, এলাকা, থানা, জেলা)";
+        "Enter your complete delivery address, including area and district.";
     }
 
     setErrors(newErrors);
@@ -245,14 +251,14 @@ const OrderFormSection = ({
 
     const selectedProducts = cartItems.filter((item) => !item.selectForOrder);
     if (selectedProducts.length === 0) {
-      setSubmitError("অনুগ্রহ করে অন্তত একটি জ্যাকেট নির্বাচন করুন।");
+      setSubmitError("Please select at least one product to continue.");
       return;
     }
 
     const baseApi = API_BASE_URL;
     if (!baseApi) {
       setSubmitError(
-        "অর্ডার সিস্টেমটি এখনো সেটআপ করা হয়নি। অনুগ্রহ করে হেল্পলাইনে যোগাযোগ করুন।"
+        "Online ordering is temporarily unavailable. Please contact our support team."
       );
       return;
     }
@@ -439,15 +445,16 @@ const OrderFormSection = ({
           result?.message ||
           result?.error ||
           result?.detail ||
-          "অর্ডার সম্পন্ন হতে পারেনি";
-        setSubmitError(
-          `অর্ডার সাবমিট করতে সমস্যা হয়েছে (${response.status}): ${errorMessage}`
-        );
+          "We could not place your order.";
+        setSubmitError(englishCopy(
+          `We could not place your order (${response.status}): ${errorMessage}`,
+          "We could not place your order. Please try again or contact our support team."
+        ));
       }
     } catch (error) {
       console.error("Order error:", error);
       setSubmitError(
-        "অর্ডার পাঠাতে সমস্যা হয়েছে। আপনার ইন্টারনেট সংযোগ চেক করুন এবং আবার চেষ্টা করুন।"
+        "We could not submit your order. Check your connection and try again."
       );
     } finally {
       setIsSubmitting(false);
@@ -459,16 +466,16 @@ const OrderFormSection = ({
   return (
     <section
       id="order"
-      className="section-y bg-frost-100/80 bg-grid-light scroll-mt-16"
+      className="section-y scroll-mt-16 bg-gradient-to-b from-white via-frost-100/70 to-white"
     >
       <div className="container-x max-w-6xl">
         <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
           <h2 className="section-heading">{orderTitle}</h2>
-          <p className="section-subtitle mt-2">{orderSubtitle}</p>
+          <p className="section-subtitle mt-2 font-medium">{orderSubtitle}</p>
         </div>
 
         {/* Step 1: Select Color & Size */}
-        <div className="mb-8 sm:mb-10 rounded-[5px] border border-ink/15 bg-white p-4 sm:p-6 shadow-card">
+        <div className="mb-8 sm:mb-10 rounded-2xl border border-ink/10 bg-white p-4 shadow-lg shadow-ink/5 sm:p-6">
           <div className="flex items-start gap-3 mb-5">
             <span className="w-8 h-8 rounded-[5px] bg-obsidian-900 text-white font-latin text-xs font-bold flex items-center justify-center shrink-0">
               01
@@ -476,14 +483,14 @@ const OrderFormSection = ({
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h3 className="text-lg sm:text-xl font-semibold text-obsidian-900 font-display">
-                  আপনার পছন্দের রং ও সাইজ বেছে নিন
+                  Choose Your Color & Size
                 </h3>
-                <span className="shrink-0 rounded-[5px] bg-frost-100 px-2.5 py-1 text-xs font-body text-ink-600">
-                  {selectedItems.length} টি নির্বাচিত
+                <span className="shrink-0 rounded-full bg-frost-100 px-3 py-1 text-xs font-body font-medium text-ink-600">
+                  {selectedItems.length} {selectedItems.length === 1 ? "item" : "items"} selected
                 </span>
               </div>
-              <p className="mt-1 text-sm text-ink-500 font-body">
-                প্রতিটি পণ্যের কার্ডে সাইজ নির্বাচন করুন এবং প্রয়োজনমতো পরিমাণ ঠিক করুন।
+              <p className="mt-1 text-sm font-medium text-ink-500 font-body">
+                Select a size and adjust the quantity for each product below.
               </p>
             </div>
           </div>
@@ -499,8 +506,8 @@ const OrderFormSection = ({
                 />
               ))
             ) : (
-              <div className="lg:col-span-2 p-8 text-center text-ink-400 font-body rounded-[5px] border border-ink/15 bg-frost-50">
-                প্রোডাক্ট লোড হচ্ছে...
+              <div className="lg:col-span-2 p-8 text-center text-ink-400 font-body rounded-xl border border-ink/10 bg-frost-50">
+                Loading products...
               </div>
             )}
           </div>
@@ -509,32 +516,32 @@ const OrderFormSection = ({
         {/* Step 2 & 3: Billing Form & Sticky Summary */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-9 items-start">
           <div className="lg:col-span-7 space-y-6">
-            <div className="rounded-[5px] border border-ink/15 bg-white p-5 sm:p-7 shadow-card">
+            <div className="rounded-2xl border border-ink/10 bg-white p-5 shadow-lg shadow-ink/5 sm:p-7">
               <div className="flex items-center gap-3 mb-5">
                 <span className="w-7 h-7 rounded-[5px] bg-obsidian-900 text-white font-latin text-xs font-bold flex items-center justify-center shrink-0">
                   02
                 </span>
                 <h3 className="text-lg sm:text-xl font-semibold text-obsidian-900 font-display">
-                  ডেলিভারি ঠিকানা ও তথ্য
+                  Delivery Information
                 </h3>
               </div>
-              <p className="mb-5 text-sm text-ink-500 font-body">
-                অর্ডার নিশ্চিত করতে আপনার নাম, মোবাইল নম্বর ও সম্পূর্ণ ঠিকানা দিন।
+              <p className="mb-5 text-sm font-medium text-ink-500 font-body">
+                Enter your contact details and full delivery address.
               </p>
 
               <div className="space-y-4">
                 <div>
                   <label htmlFor="name" className="form-label">
-                    আপনার নাম <span className="text-red-600">*</span>
+                    Full name <span className="text-red-600">*</span>
                   </label>
                   <input
                     ref={nameInputRef}
                     id="name"
                     type="text"
-                    placeholder="আপনার সম্পূর্ণ নাম লিখুন"
+                    placeholder="Enter your full name"
                     value={name}
                     onChange={handleNameChange}
-                    className={`form-input ${
+                    className={`form-input !rounded-xl ${
                       errors.name ? "form-input-error" : ""
                     }`}
                   />
@@ -545,7 +552,7 @@ const OrderFormSection = ({
 
                 <div>
                   <label htmlFor="phone" className="form-label">
-                    আপনার মোবাইল নাম্বার <span className="text-red-600">*</span>
+                    Mobile number <span className="text-red-600">*</span>
                   </label>
                   <input
                     ref={phoneInputRef}
@@ -559,7 +566,7 @@ const OrderFormSection = ({
                         setErrors((prev) => ({ ...prev, phone: undefined }));
                       }
                     }}
-                    className={`form-input font-latin ${
+                    className={`form-input !rounded-xl font-latin ${
                       errors.phone ? "form-input-error" : ""
                     }`}
                   />
@@ -570,13 +577,13 @@ const OrderFormSection = ({
 
                 <div>
                   <label htmlFor="address" className="form-label">
-                    আপনার ডেলিভারি ঠিকানা <span className="text-red-600">*</span>
+                    Delivery address <span className="text-red-600">*</span>
                   </label>
                   <input
                     ref={addressInputRef}
                     id="address"
                     type="text"
-                    placeholder="বাসা নং, রোড নং, এলাকা, থানা, জেলা"
+                    placeholder="House, road, area, thana, and district"
                     value={address}
                     onChange={(e) => {
                       setAddress(e.target.value);
@@ -587,7 +594,7 @@ const OrderFormSection = ({
                         }));
                       }
                     }}
-                    className={`form-input ${
+                    className={`form-input !rounded-xl ${
                       errors.address ? "form-input-error" : ""
                     }`}
                   />
@@ -598,29 +605,29 @@ const OrderFormSection = ({
 
                 <div>
                   <label htmlFor="orderNote" className="form-label text-ink-600">
-                    অর্ডার নোট (ঐচ্ছিক)
+                    Order note (optional)
                   </label>
                   <input
                     id="orderNote"
                     type="text"
-                    placeholder="ডেলিভারি সময় বা অন্য কোনো নির্দেশনা থাকলে লিখুন..."
+                    placeholder="Delivery time or any special instructions"
                     value={orderNote}
                     onChange={(e) => setOrderNote(e.target.value)}
-                    className="form-input"
+                    className="form-input !rounded-xl"
                   />
                 </div>
               </div>
             </div>
 
-            <div className="rounded-[5px] border border-ink/15 bg-white p-5 sm:p-7 shadow-card">
+            <div className="rounded-2xl border border-ink/10 bg-white p-5 shadow-lg shadow-ink/5 sm:p-7">
               <div className="flex items-center gap-2.5 mb-4">
                 <FiTruck className="w-5 h-5 text-brand-500" />
                 <h3 className="text-lg sm:text-xl font-semibold text-obsidian-900 font-display">
-                  ডেলিভারি এলাকা ও চার্জ
+                  Delivery Area & Fee
                 </h3>
               </div>
-              <p className="mb-4 text-sm text-ink-500 font-body">
-                আপনার এলাকার জন্য প্রযোজ্য ডেলিভারি চার্জ বেছে নিন।
+              <p className="mb-4 text-sm font-medium text-ink-500 font-body">
+                Choose the delivery area that applies to your address.
               </p>
 
               <div className="rounded-[5px] overflow-hidden border border-ink/15 divide-y divide-ink/10">
@@ -654,7 +661,7 @@ const OrderFormSection = ({
                         </span>
                       </div>
                       <span className="font-latin font-bold text-sm sm:text-base text-obsidian-900">
-                        ৳{opt.price}
+                        BDT {opt.price.toLocaleString("en-US")}
                       </span>
                     </button>
                   );
@@ -663,20 +670,20 @@ const OrderFormSection = ({
             </div>
           </div>
 
-          {/* Right: Order Summary (5px radius) */}
+          {/* Right: Sticky order summary */}
           <div className="lg:col-span-5 lg:sticky lg:top-24">
-            <div className="rounded-[5px] border border-ink/15 overflow-hidden bg-white shadow-card">
-              <div className="py-4 px-5 bg-obsidian-900 text-white flex items-center justify-between">
+            <div className="overflow-hidden rounded-2xl border border-ink/10 bg-white shadow-xl shadow-ink/10">
+              <div className="flex items-center justify-between bg-gradient-to-r from-obsidian-900 to-obsidian-800 px-5 py-4 text-white">
                 <div className="flex items-center gap-2.5">
                   <span className="w-6 h-6 rounded-[5px] bg-brand-500 text-white font-latin text-xs font-bold flex items-center justify-center shrink-0">
                     03
                   </span>
                   <span className="font-display font-semibold text-base">
-                    অর্ডার যাচাই ও নিশ্চিত করুন
+                    Order Summary
                   </span>
                 </div>
-                <span className="text-xs text-frost-300 font-body">
-                  {selectedItems.length} টি আইটেম
+                <span className="text-xs font-medium text-frost-300 font-body">
+                  {selectedItems.length} {selectedItems.length === 1 ? "item" : "items"}
                 </span>
               </div>
 
@@ -707,8 +714,8 @@ const OrderFormSection = ({
                           <p className="font-display font-semibold text-sm text-obsidian-900 truncate">
                             {colorInfo.productTitle}
                           </p>
-                          <p className="font-body text-xs text-ink-500 mt-0.5">
-                            সাইজ:{" "}
+                          <p className="font-body text-xs font-medium text-ink-500 mt-0.5">
+                            Size:{" "}
                             <span className="font-latin font-semibold text-ink-700">
                               {item.selectedSize || "M"}
                             </span>{" "}
@@ -719,7 +726,7 @@ const OrderFormSection = ({
                           </p>
                         </div>
                         <div className="font-latin font-bold text-sm sm:text-base text-obsidian-900 shrink-0">
-                          ৳
+                          BDT{" "}
                           {Math.round(
                             getItemUnitPrice(item) * (item.quantity || 1)
                           ).toLocaleString("en-US")}
@@ -728,50 +735,50 @@ const OrderFormSection = ({
                     );
                   })
                 ) : (
-                  <div className="py-6 text-center text-sm font-body text-ink-400">
-                    কোনো প্রোডাক্ট সিলেক্ট করা নেই
+                  <div className="py-6 text-center text-sm font-medium font-body text-ink-400">
+                    No products selected yet.
                   </div>
                 )}
               </div>
 
               <div className="bg-frost-50 p-5 border-t border-ink/10 space-y-2.5 font-body">
-                <div className="flex items-center justify-between text-sm text-ink-600">
-                  <span>সাবটোটাল</span>
+                <div className="flex items-center justify-between text-sm font-medium text-ink-600">
+                  <span>Subtotal</span>
                   <span className="font-latin font-semibold text-obsidian-900 text-base">
-                    ৳{subtotal.toLocaleString("en-US")}
+                    BDT {subtotal.toLocaleString("en-US")}
                   </span>
                 </div>
 
-                <div className="flex items-center justify-between text-sm text-ink-600">
-                  <span>ডেলিভারি চার্জ</span>
+                <div className="flex items-center justify-between text-sm font-medium text-ink-600">
+                  <span>Delivery fee</span>
                   <span className="font-latin font-semibold text-obsidian-900 text-base">
-                    ৳{shippingCharge}
+                    BDT {shippingCharge.toLocaleString("en-US")}
                   </span>
                 </div>
 
                 <div className="pt-3 border-t border-ink/15 flex items-center justify-between text-obsidian-900">
                   <span className="font-display font-semibold text-base sm:text-lg">
-                    সর্বমোট
+                    Total
                   </span>
                   <span className="font-latin text-2xl sm:text-[28px] font-bold text-obsidian-900 leading-none">
-                    ৳{total.toLocaleString("en-US")}
+                    BDT {total.toLocaleString("en-US")}
                   </span>
                 </div>
               </div>
 
-              <div className="px-5 py-3.5 bg-emerald-50/80 border-t border-emerald-700/15 flex items-start gap-2.5 text-xs sm:text-sm text-emerald-950 font-body">
+              <div className="px-5 py-3.5 bg-emerald-50/80 border-t border-emerald-700/15 flex items-start gap-2.5 text-xs sm:text-sm font-medium text-emerald-950 font-body">
                 <FiShield className="w-4 h-4 text-emerald-700 shrink-0 mt-0.5" />
                 <div>
-                  <p className="font-semibold">১০০% ক্যাশ অন ডেলিভারি</p>
-                  <p className="text-emerald-900/80 text-xs">
-                    অগ্রিম কোনো টাকা দিতে হবে না — পণ্য দেখে মূল্য পরিশোধ করুন
+                  <p className="font-semibold">Cash on delivery</p>
+                  <p className="text-emerald-900/80 text-xs font-medium">
+                    No payment upfront — pay after your order arrives.
                   </p>
                 </div>
               </div>
 
               <div className="p-5 bg-white border-t border-ink/10">
                 {submitError && (
-                  <div className="mb-3.5 rounded-[5px] border border-red-300 bg-red-50 px-3.5 py-2.5 text-xs sm:text-sm text-red-700 font-body flex items-start gap-2">
+                  <div className="mb-3.5 rounded-xl border border-red-300 bg-red-50 px-3.5 py-2.5 text-xs font-medium text-red-700 font-body flex items-start gap-2 sm:text-sm">
                     <FiAlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
                     <span>{submitError}</span>
                   </div>
@@ -782,7 +789,7 @@ const OrderFormSection = ({
                   type="button"
                   disabled={isSubmitting}
                   onClick={handlePlaceOrder}
-                  className="btn btn-primary w-full h-14 text-base sm:text-lg"
+                  className="btn btn-primary h-14 w-full rounded-xl text-base shadow-lg shadow-brand-500/20 sm:text-lg"
                 >
                   {isSubmitting ? (
                     <svg
@@ -809,13 +816,13 @@ const OrderFormSection = ({
                     <FiShoppingBag className="w-4 h-4 shrink-0" />
                   )}
                   <span>
-                    {isSubmitting ? "অর্ডার পাঠানো হচ্ছে..." : buttonText}
+                    {isSubmitting ? "Placing your order..." : buttonText}
                   </span>
                 </button>
 
-                <p className="mt-3 flex items-center justify-center gap-1.5 text-[11px] text-ink-500 font-body">
+                <p className="mt-3 flex items-center justify-center gap-1.5 text-[11px] font-medium text-ink-500 font-body">
                   <FiLock className="w-3 h-3 text-ink-400" />
-                  <span>আপনার তথ্য সম্পূর্ণ নিরাপদ ও সুরক্ষিত</span>
+                  <span>Your information is private and secure.</span>
                 </p>
               </div>
             </div>

@@ -17,7 +17,6 @@ import { SITE_CONFIG } from "@/config/general.config";
 import { useStorefrontSettings } from "@/components/StorefrontSettingsProvider";
 import {
   getProductColorInfo,
-  getProductImage,
   getProductPrices,
 } from "@/utils/productUtils";
 
@@ -32,8 +31,8 @@ const defaultVariants = [
     bnName: "অবসিডিয়ান ব্ল্যাক",
     shortBnName: "Black",
     dotClass: "bg-[#14171C] border-neutral-500",
-    src: "/images/ingg/lp-img4.png",
-    fallbackSrc: "/images/ingg/lp-img4.png",
+    src: "/images/jacket/jacket-black.jpg",
+    fallbackSrc: "/images/jacket/jacket-black.jpg",
   },
   {
     id: "11",
@@ -41,8 +40,8 @@ const defaultVariants = [
     bnName: "আলপাইন অলিভ",
     shortBnName: "Olive",
     dotClass: "bg-[#3F4A38] border-[#56634D]",
-    src: "/images/ingg/lp-img3.png",
-    fallbackSrc: "/images/ingg/lp-img3.png",
+    src: "/images/jacket/jacket-olive.jpg",
+    fallbackSrc: "/images/jacket/jacket-black.jpg",
   },
   {
     id: "12",
@@ -50,10 +49,20 @@ const defaultVariants = [
     bnName: "মিডনাইট নেভি",
     shortBnName: "Navy",
     dotClass: "bg-[#1B2B44] border-[#334B6E]",
-    src: "/images/ingg/lp-img2.png",
-    fallbackSrc: "/images/ingg/lp-img2.png",
+    src: "/images/jacket/jacket-navy.jpg",
+    fallbackSrc: "/images/jacket/jacket-black.jpg",
   },
 ];
+
+const detailVariant = {
+  id: "hero-details",
+  name: `${SITE_CONFIG.brandName} ${SITE_CONFIG.productSeries} — Product Details`,
+  bnName: "Details",
+  shortBnName: "Details",
+  dotClass: "bg-slate-400 border-slate-300",
+  src: "/images/jacket/jacket-detail.jpg",
+  fallbackSrc: "/images/jacket/jacket-black.jpg",
+};
 
 const HeroSection = ({ products }: HeroSectionProps) => {
   const settings = useStorefrontSettings();
@@ -90,8 +99,8 @@ const HeroSection = ({ products }: HeroSectionProps) => {
     ? "/images/brand/frostline-logo-light.svg"
     : settings.logoSrc;
 
-  const variants =
-    products && products.length > 0
+  const variants = [
+    ...(products && products.length > 0
       ? products.map((prod, idx) => {
           const colorInfo = getProductColorInfo(
             prod,
@@ -99,7 +108,14 @@ const HeroSection = ({ products }: HeroSectionProps) => {
             settings.brandName,
             settings.productSeries
           );
-          const imgSrc = getProductImage(prod, idx);
+          const colorName = `${colorInfo.name} ${prod.name?.en || ""}`.toLowerCase();
+          const imgSrc = /olive|green/.test(colorName)
+            ? "/images/jacket/jacket-olive.jpg"
+            : /navy|blue/.test(colorName)
+            ? "/images/jacket/jacket-navy.jpg"
+            : /black|obsidian/.test(colorName)
+            ? "/images/jacket/jacket-black.jpg"
+            : defaultVariants[idx % defaultVariants.length].src;
           return {
             id: prod.id.toString(),
             name:
@@ -109,10 +125,12 @@ const HeroSection = ({ products }: HeroSectionProps) => {
             shortBnName: colorInfo.shortBnName,
             dotClass: colorInfo.dotClass,
             src: imgSrc,
-            fallbackSrc: colorInfo.fallbackImage,
+            fallbackSrc: "/images/jacket/jacket-black.jpg",
           };
         })
-      : defaultVariants;
+      : defaultVariants),
+    detailVariant,
+  ];
 
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
@@ -397,7 +415,7 @@ const HeroSection = ({ products }: HeroSectionProps) => {
 
                 {/* Colorway Selector */}
                 {variants.length > 1 && (
-                  <div className="mt-3 grid grid-cols-3 gap-2">
+                  <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
                     {variants.map((variant, vIdx) => {
                       const isSelected = currentIndex === vIdx;
                       return (
@@ -405,7 +423,7 @@ const HeroSection = ({ products }: HeroSectionProps) => {
                           key={variant.id}
                           type="button"
                           aria-pressed={isSelected}
-                          aria-label={`Show ${variant.shortBnName} colorway`}
+                          aria-label={`Show ${variant.shortBnName} image`}
                           onClick={() => handleSelectVariant(vIdx)}
                           className={`flex min-h-[56px] min-w-0 items-center gap-2 rounded-[5px] border px-2 py-1.5 text-left transition-all duration-200 ${
                             isSelected

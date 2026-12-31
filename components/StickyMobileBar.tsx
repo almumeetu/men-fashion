@@ -44,16 +44,16 @@ export default function StickyMobileBar({ products }: StickyMobileBarProps) {
         <div className="flex flex-col">
           <div className="flex items-baseline gap-2">
             <span className="font-latin font-bold text-xl text-white leading-none">
-              ৳{pricing.sellingPrice.toLocaleString("en-US")}
+              BDT {pricing.sellingPrice.toLocaleString("en-US")}
             </span>
             {pricing.regularPrice > pricing.sellingPrice && (
-              <span className="font-latin text-xs text-frost-300/50 line-through">
-                ৳{pricing.regularPrice.toLocaleString("en-US")}
+              <span className="font-latin text-xs font-medium text-frost-300/50 line-through">
+                BDT {pricing.regularPrice.toLocaleString("en-US")}
               </span>
             )}
           </div>
-          <span className="text-[10px] font-body text-frost-300/70 mt-0.5">
-            ক্যাশ অন ডেলিভারি
+          <span className="mt-0.5 text-[10px] font-medium font-body text-frost-300/70">
+            Cash on delivery
           </span>
         </div>
 
@@ -63,17 +63,17 @@ export default function StickyMobileBar({ products }: StickyMobileBarProps) {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="WhatsApp Helpline"
-            className="w-10 h-10 rounded-[5px] bg-white/10 border border-white/20 text-[#4ADE80] flex items-center justify-center shrink-0 active:scale-95"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/20 bg-white/10 text-[#4ADE80] active:scale-95"
           >
             <FaWhatsapp className="w-5 h-5" />
           </a>
 
           <Link
             href="#order"
-            className="h-10 px-5 rounded-[5px] bg-brand-500 hover:bg-brand-600 border border-brand-400/40 font-display font-semibold text-sm text-white flex items-center gap-2 active:scale-95"
+            className="flex h-10 items-center gap-2 rounded-xl border border-brand-400/40 bg-brand-500 px-5 font-display text-sm font-semibold text-white hover:bg-brand-600 active:scale-95"
           >
             <FiShoppingBag className="w-4 h-4 shrink-0" />
-            <span>অর্ডার করুন</span>
+            <span>Order now</span>
           </Link>
         </div>
       </div>

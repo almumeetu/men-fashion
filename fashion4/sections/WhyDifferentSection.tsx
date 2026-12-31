@@ -11,57 +11,92 @@ interface WhyDifferentSectionProps {
   products?: Product[];
 }
 
+const englishText = (value: string, fallback: string) =>
+  value && !/[\u0980-\u09FF]/.test(value) ? value : fallback;
+
 const WhyDifferentSection = ({ products }: WhyDifferentSectionProps) => {
   const settings = useStorefrontSettings();
-  const title =
+  const title = englishText(
     process.env.NEXT_PUBLIC_WHY_DIFFERENT_TITLE ||
-    `${settings.brandName} ${settings.productSeries} কেন আলাদা`;
-  const subtitle =
+      `${settings.brandName} ${settings.productSeries} — Why It Stands Out`,
+    "Designed for Winter, Made for Comfort"
+  );
+  const subtitle = englishText(
     process.env.NEXT_PUBLIC_WHY_DIFFERENT_SUBTITLE ||
-    "শীতের সুরক্ষা, আরাম ও স্মার্ট লুক—প্রতিটি সেলাই, জিপার ও ইনসুলেশন স্তরে রয়েছে যত্নের ছোঁয়া।";
+      "Winter-ready protection, comfort, and modern style—crafted with care in every stitch, zipper, and layer of insulation.",
+    "Winter-ready protection, comfort, and modern style—crafted with care in every detail."
+  );
   const detailImage =
     process.env.NEXT_PUBLIC_WHY_DIFFERENT_DETAIL_IMAGE ||
     "/images/jacket/jacket-detail.jpg";
-  const detailCaption =
+  const detailCaption = englishText(
     process.env.NEXT_PUBLIC_WHY_DIFFERENT_DETAIL_CAPTION ||
-    "রিপস্টপ ওয়াটার-রেপেলেন্ট শেল · PU-সিলড জিপার · পোলার ফ্লিস লাইনিং";
-  const buttonText =
-    process.env.NEXT_PUBLIC_WHY_DIFFERENT_BUTTON_TEXT || "অর্ডার করুন";
+      "Water-repellent ripstop shell · PU-sealed zipper · soft polar-fleece lining",
+    "Built with durable, weather-ready materials."
+  );
+  const buttonText = englishText(
+    process.env.NEXT_PUBLIC_WHY_DIFFERENT_BUTTON_TEXT || "Order now",
+    "Order now"
+  );
 
   const features = [
-    process.env.NEXT_PUBLIC_WHY_DIFFERENT_FEATURE_1 ||
-      "বৃষ্টি ও বাতাস প্রতিরোধী ম্যাট রিপস্টপ আউটার শেল",
-    process.env.NEXT_PUBLIC_WHY_DIFFERENT_FEATURE_2 ||
-      "380 GSM উচ্চ-ঘনত্বের থার্মাল ইনসুলেশন—শীতজুড়ে আরামদায়ক উষ্ণতা",
-    process.env.NEXT_PUBLIC_WHY_DIFFERENT_FEATURE_3 ||
-      "ভেতরে নরম ব্রাশড পোলার ফ্লিস লাইনিং—আরাম ও উষ্ণতার জন্য",
-    process.env.NEXT_PUBLIC_WHY_DIFFERENT_FEATURE_4 ||
-      "খুলে নেওয়া যায় এমন স্ট্রাকচার্ড স্টর্ম হুড ও উঁচু স্ট্যান্ড কলার",
-    process.env.NEXT_PUBLIC_WHY_DIFFERENT_FEATURE_5 ||
-      "PU-সিলড ম্যাট ওয়াটারপ্রুফ জিপার ও মজবুত ডাবল-স্টিচ সেলাই",
-    process.env.NEXT_PUBLIC_WHY_DIFFERENT_FEATURE_6 ||
-      "অ্যাডজাস্টেবল ভেলক্রো স্টর্ম কাফ—ঠান্ডা বাতাসের প্রবেশ কমায়",
-    process.env.NEXT_PUBLIC_WHY_DIFFERENT_FEATURE_7 ||
-      "ফ্লিস-লাইন্ড গভীর হ্যান্ড পকেট ও নিরাপদ ইনার চেস্ট পকেট",
-    process.env.NEXT_PUBLIC_WHY_DIFFERENT_FEATURE_8 ||
-      "M, L, XL, XXL সাইজে—শীতের পোশাকের ওপর পরার উপযোগী টেইলর্ড ফিট",
-  ].filter(Boolean);
+    englishText(
+      process.env.NEXT_PUBLIC_WHY_DIFFERENT_FEATURE_1 ||
+        "Water- and wind-resistant matte ripstop outer shell",
+      "Water- and wind-resistant matte ripstop outer shell"
+    ),
+    englishText(
+      process.env.NEXT_PUBLIC_WHY_DIFFERENT_FEATURE_2 ||
+        "380 GSM high-density thermal insulation for lasting warmth",
+      "380 GSM high-density thermal insulation for lasting warmth"
+    ),
+    englishText(
+      process.env.NEXT_PUBLIC_WHY_DIFFERENT_FEATURE_3 ||
+        "Soft brushed polar-fleece lining for all-day comfort",
+      "Soft brushed polar-fleece lining for all-day comfort"
+    ),
+    englishText(
+      process.env.NEXT_PUBLIC_WHY_DIFFERENT_FEATURE_4 ||
+        "Removable structured storm hood and raised stand collar",
+      "Removable structured storm hood and raised stand collar"
+    ),
+    englishText(
+      process.env.NEXT_PUBLIC_WHY_DIFFERENT_FEATURE_5 ||
+        "PU-sealed waterproof zipper and durable double-stitched seams",
+      "PU-sealed waterproof zipper and durable double-stitched seams"
+    ),
+    englishText(
+      process.env.NEXT_PUBLIC_WHY_DIFFERENT_FEATURE_6 ||
+        "Adjustable Velcro storm cuffs help block cold drafts",
+      "Adjustable Velcro storm cuffs help block cold drafts"
+    ),
+    englishText(
+      process.env.NEXT_PUBLIC_WHY_DIFFERENT_FEATURE_7 ||
+        "Deep fleece-lined hand pockets and a secure inner chest pocket",
+      "Deep fleece-lined hand pockets and a secure inner chest pocket"
+    ),
+    englishText(
+      process.env.NEXT_PUBLIC_WHY_DIFFERENT_FEATURE_8 ||
+        "Available in M, L, XL, and XXL, with room to layer over winter clothing",
+      "Available in M, L, XL, and XXL, with room to layer over winter clothing"
+    ),
+  ];
 
   const fallbackGallery = [
     {
       src: "/images/ingg/lp-img4.png",
       alt: "Obsidian Black Apex Parka",
-      label: "অবসিডিয়ান ব্ল্যাক",
+      label: "Obsidian Black",
     },
     {
       src: "/images/ingg/lp-img3.png",
       alt: "Alpine Olive Apex Parka",
-      label: "অ্যালপাইন অলিভ",
+      label: "Alpine Olive",
     },
     {
       src: "/images/ingg/lp-img2.png",
       alt: "Midnight Navy Apex Parka",
-      label: "মিডনাইট নেভি",
+      label: "Midnight Navy",
     },
   ];
 
@@ -74,11 +109,12 @@ const WhyDifferentSection = ({ products }: WhyDifferentSectionProps) => {
             settings.brandName,
             settings.productSeries
           );
+          const fallback = fallbackGallery[idx % fallbackGallery.length];
           return {
             src: getProductImage(p, idx),
-            alt: info.productTitle,
-            label: info.bnName,
-            fallbackSrc: fallbackGallery[idx]?.src || fallbackGallery[0].src,
+            alt: englishText(info.productTitle, fallback.alt),
+            label: englishText(info.name, fallback.label),
+            fallbackSrc: fallback.src,
           };
         })
       : fallbackGallery;
@@ -91,7 +127,7 @@ const WhyDifferentSection = ({ products }: WhyDifferentSectionProps) => {
       <div className="container-x">
         <div className="max-w-2xl mb-10 sm:mb-12">
           <h2 className="section-heading">{title}</h2>
-          <p className="section-subtitle mt-3">{subtitle}</p>
+          <p className="section-subtitle mt-3 font-medium">{subtitle}</p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
@@ -106,7 +142,7 @@ const WhyDifferentSection = ({ products }: WhyDifferentSectionProps) => {
                   <span className="font-latin text-xs font-bold text-brand-600 pt-1 shrink-0">
                     {String(index + 1).padStart(2, "0")}
                   </span>
-                  <span className="font-body text-[15px] text-ink-800 leading-relaxed">
+                  <span className="font-body text-[15px] font-medium text-ink-800 leading-relaxed">
                     {feature}
                   </span>
                 </div>
